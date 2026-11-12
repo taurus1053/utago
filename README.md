@@ -1,49 +1,80 @@
-# 우타고 (Utago)
+# 歌語 Utago
 
-좋아하는 노래의 가사를 통해 언어를 공부하는 앱. 일본어부터 시작해서 한국어, 영어까지 다국어 지원 예정.
+好きな曲の歌詞で言語を学ぶWebサービスです。まずは日本語学習から対応しています。
 
-- **이름 유래**: 歌(uta, 노래) + 語(go, 언어)
-- **기획 문서**: [`docs/기획_정리.md`](./docs/기획_정리.md)
+[한국어 README](./README.ko.md)
 
-## 프로젝트 구조
+> 開発状況: 開発中（ベータ）／個人開発（1名）／未デプロイ
+
+## 概要
+
+- **名前の由来**: 歌（うた）＋ 語（ご）
+- **コンセプト**: 好きな曲の歌詞を、そのまま学習教材にする
+- **対応言語（UI）**: 韓国語・日本語・英語
+
+## 主な機能
+
+- 歌詞の形態素解析による単語抽出（Kuromoji）と、辞書（JMdict）・Claude API による意味の表示
+- 単語帳の作成、学習ゲーム、JLPTレベル別の単語帳
+- YouTube埋め込みプレーヤーでの再生
+- 掲示板（投稿・コメント・返信・いいね・保存）、フレンド、通知、称号、連続学習記録
+- 通報・管理者機能
+- UIの多言語対応（react-i18next、サーバーのエラーコードも翻訳）
+
+## 技術スタック
+
+| 領域 | 技術 |
+|---|---|
+| バックエンド | Java 21, Spring Boot 3.3, Spring Data JPA, Spring Security (JWT), MySQL, Flyway |
+| フロントエンド | React 18, Vite 5, react-router-dom 6, react-i18next (JavaScript) |
+| 外部連携 | Kuromoji, JMdict, Claude API, YouTube IFrame Player |
+
+## 設計上のポイント
+
+- **著作権への配慮**: ユーザーが入力した歌詞は、本人だけが見られる非公開（PRIVATE）で保存します。公開カタログは、ライセンスを取得したものかオリジナルのコンテンツだけにする方針です。
+- **べき等な起動時処理**: データ修復・辞書補完は、何度実行しても結果が同じになるように設計しています。
+- **データの整合性**: コメント数のキャッシュを、返信の連鎖削除に合わせて更新します。
+- **エラーの多言語化**: サーバーはエラーコードを返し、フロントエンドがユーザーの言語に翻訳します。
+
+## プロジェクト構成
 
 ```
 utago/
-├── docs/            # 기획/요구사항/설계 문서
-├── backend/         # Spring Boot REST API (Java)
-└── frontend-web/    # React 웹 클라이언트 (JavaScript, Vite)
+├── docs/            # 企画・設計ドキュメント
+├── backend/         # Spring Boot REST API
+└── frontend-web/    # React Webクライアント
 ```
 
-백엔드는 순수 REST API로만 동작합니다. 프론트엔드는 지금은 웹(React)만 있지만,
-같은 API를 그대로 재사용해서 나중에 모바일 앱(React Native 등)을 추가할 수 있도록
-설계되어 있습니다 (인증은 세션이 아니라 토큰 기반, 응답은 순수 JSON).
+## 起動方法
 
-## 시작하기
-
-### 1. 백엔드 실행
+### 1. バックエンド
 
 ```bash
 cd backend
 cp src/main/resources/application-local.yml.example src/main/resources/application-local.yml
-#   -> DB 계정, API 키 등 입력 (이 파일은 git에 커밋되지 않습니다)
+# DB接続情報・APIキーなどを入力（このファイルはGitにコミットされません）
 
-# MySQL 8 실행 후
-./gradlew bootRun     # http://localhost:8080  (프로파일: local)
+# MySQL 8 を起動してから
+./gradlew bootRun     # http://localhost:8080
 ```
 
-### 2. 프론트엔드 실행
+### 2. フロントエンド
 
 ```bash
 cd frontend-web
 cp .env.example .env
 npm install
-npm run dev            # http://localhost:5173
+npm run dev           # http://localhost:5173
 ```
 
-## 기술 스택
+## 今後の予定
 
-| 영역 | 스택 |
-|---|---|
-| 백엔드 | Java 21, Spring Boot, Spring Data JPA, MySQL |
-| 프론트엔드(웹) | React, Vite, JavaScript |
-| 프론트엔드(모바일) | 추후 추가 예정 (React Native 등, 같은 백엔드 API 재사용) |
+- 自動テストの追加
+- デプロイ（JWTシークレットの環境変数化を含む）
+- 通知のリアルタイム化（現在は30秒ポーリング）
+- ライセンス取得済みコンテンツによる公開カタログ
+
+## ライセンス・クレジット
+
+- 辞書データ: [JMdict](https://www.edrdg.org/jmdict/j_jmdict.html)（CC BY-SA）
+- 歌詞は著作権者に帰属します。本サービスは歌詞を一般公開しません。
