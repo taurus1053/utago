@@ -12,6 +12,9 @@ import { ApiError } from '../api/client'
 import DatePicker from '../components/DatePicker'
 import { startPageTransition } from '../utils/pageTransition'
 import { getLastKnownLandingHeroRect } from '../utils/landingHeroRect'
+
+// 상단바(TopBar.css)와 같은 높이 — 가입 완료 → 홈 전환이 줄어드는 목표 크기(Login.jsx와 동일)
+const TOPBAR_HEIGHT = 64
 import './Signup.css'
 
 const NATIVE_LANGS = [
@@ -76,7 +79,7 @@ export default function Signup() {
         {step === 'form' && (
           <FormStep onDone={() => setStep('done')} navigate={navigate} />
         )}
-        {step === 'done' && <DoneStep navigate={navigate} />}
+        {step === 'done' && <DoneStep brandRef={brandRef} />}
       </div>
     </div>
   )
@@ -291,6 +294,9 @@ function FormStepInner({ onDone, navigate }) {
   const [nicknameChecked, setNicknameChecked] = useState(false)
   const [nicknameAvailable, setNicknameAvailable] = useState(false)
   const [nicknameFormatError, setNicknameFormatError] = useState(false)
+  // 일본어/한국어 같은 IME 입력 중(조합 중)인지. 조합 중에 입력값을 필터링해서 되돌려 쓰면
+  // IME가 조합을 잃고 앞에 쓴 글자가 지워지거나 덮어써진다(아래 handleNicknameChange 참고).
+  const nicknameComposingRef = useRef(false)
   const [checkingNickname, setCheckingNickname] = useState(false)
   const [nativeLang, setNativeLang] = useState('KO')
   const [birthDate, setBirthDate] = useState('')
@@ -325,9 +331,15 @@ function FormStepInner({ onDone, navigate }) {
   const showNicknameCheckError = submitted && !nicknameChecked && !showNicknameFormatError
   const showNicknameAvailable = nicknameChecked && nicknameAvailable && !showNicknameFormatError
 
-  function handleNicknameChange(value) {
-    const filtered = value.replace(/[^a-zA-Z0-9가-힣぀-ゟ゠-ヿ一-鿿]/g, '').slice(0, 12)
-    setNickname(filtered)
+  function handleNicknameChange(value, composing = false) {
+    // 조합 중에는 IME가 임시로 쓰는 글자(예: 전각 'ｋ', 변환 중 밑줄 문자)가 섞여 있어서,
+    // 여기서 걸러내 값을 바꿔치면 React가 input 값을 덮어써 조합이 끊기고 직전 글자가
+    // 사라진다. 그래서 조합 중에는 받은 그대로 두고, 조합이 끝난 시점(onCompositionEnd)에
+    // 한 번에 필터링/자르기를 적용한다.
+    const next = composing
+      ? value
+      : value.replace(/[^a-zA-Z0-9가-힣぀-ゟ゠-ヿ一-鿿]/g, '').slice(0, 12)
+    setNickname(next)
     setNicknameChecked(false)
     setNicknameAvailable(false)
     setNicknameFormatError(false)
@@ -442,7 +454,16 @@ function FormStepInner({ onDone, navigate }) {
               maxLength={12}
               placeholder={t('signup.nicknamePlaceholder')}
               value={nickname}
-              onChange={(e) => handleNicknameChange(e.target.value)}
+              onChange={(e) =>
+                handleNicknameChange(e.target.value, nicknameComposingRef.current || e.nativeEvent.isComposing)
+              }
+              onCompositionStart={() => {
+                nicknameComposingRef.current = true
+              }}
+              onCompositionEnd={(e) => {
+                nicknameComposingRef.current = false
+                handleNicknameChange(e.target.value)
+              }}
               className={showNicknameFormatError || showNicknameCheckError ? 'has-error' : ''}
             />
             <button
@@ -505,7 +526,7 @@ function FormStepInner({ onDone, navigate }) {
 
 // ---------------- 3단계: 완료 ----------------
 
-function DoneStep({ navigate }) {
+function DoneStep({ brandRef }) {
   const { t } = useTranslation('auth')
   const { isLoggedIn } = requireAuthCheck()
 
@@ -525,7 +546,23 @@ function DoneStep({ navigate }) {
       <button
         type="button"
         className="signup-submit signup-done-btn"
-        onClick={() => navigate(isLoggedIn ? '/' : '/login', { replace: true })}
+        onClick={() => {
+          // 로그인 화면의 "로그인→홈" 전환과 똑같이: 보라색 브랜드 패널이 화면을 채웠다가
+          // 상단바 크기로 줄어들며 홈이 드러난다. 자동 로그인이 안 된 경우엔 로그인 화면으로,
+          // 이때는 브랜드 패널 크기가 같아서 기본 전환(패널 크기로 줄어듦)을 쓴다.
+          const rect = brandRef?.current
+            ? brandRef.current.getBoundingClientRect()
+            : { top: 0, left: 0, width: window.innerWidth, height: window.innerHeight }
+          if (isLoggedIn) {
+            startPageTransition(rect, '/', {
+              replace: true,
+              variant: 'topbar',
+              getShrinkRect: () => ({ top: 0, left: 0, width: window.innerWidth, height: TOPBAR_HEIGHT }),
+            })
+          } else {
+            startPageTransition(rect, '/login', { replace: true })
+          }
+        }}
       >
         {t('signup.doneButton')}
       </button>
