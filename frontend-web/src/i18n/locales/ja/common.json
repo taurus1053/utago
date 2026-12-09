@@ -56,6 +56,13 @@
     "title": "通知",
     "markAll": "すべて既読にする",
     "empty": "まだ通知はありません。",
-    "justNow": "たった今"
+    "justNow": "たった今",
+    "msg": {
+      "FRIEND_REQUEST": "{{nickname}}さんが友達リクエストを送りました",
+      "FRIEND_ACCEPTED": "{{nickname}}さんが友達リクエストを承認しました",
+      "POST_COMMENT": "{{nickname}}さんがコメントしました: {{post}}",
+      "POST_LIKE": "{{nickname}}さんがいいねしました: {{post}}",
+      "COMMENT_REPLY": "{{nickname}}さんが返信しました: {{post}}"
+    }
   }
 }

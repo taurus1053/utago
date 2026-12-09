@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { useTitleText } from '../i18n/titleText'
 import { formatDate } from '../i18n/format'
 import TopBar from '../components/TopBar'
 import { getMyPage, getMyStats, getMyTitles, updateStatusMessage } from '../api/users'
@@ -35,7 +36,7 @@ function pickHighestAchievedPerCategory(categories) {
     for (const t of group.titles) {
       if (t.achieved) best = t
     }
-    if (best) result.push({ ...best, categoryLabel: group.categoryLabel })
+    if (best) result.push({ ...best, category: group.category, categoryLabel: group.categoryLabel })
   }
   return result
 }
@@ -65,6 +66,20 @@ function streakCellColor(day, today) {
   if (count <= 15) return '#9c6eec'
   if (count <= 25) return '#7636f6'
   return '#4c1ecf'
+}
+
+// 다크모드에서 칸 색을 CSS(styles/dark.css)가 갈아끼울 수 있도록 농도 단계를 숫자로도
+// 내려준다. 0=기록 없음, 1~5=구간(위 streakCellColor와 같은 경계), future=아직 안 온 날.
+function streakCellLevel(day, today) {
+  if (!day || !day.date) return '0'
+  if (day.date > today) return 'future'
+  const count = day.wordReviewCount ?? 0
+  if (count <= 0) return '0'
+  if (count <= 3) return '1'
+  if (count <= 8) return '2'
+  if (count <= 15) return '3'
+  if (count <= 25) return '4'
+  return '5'
 }
 
 // 칸 안 날짜 글씨 색 — 배경 진하기에 따라 명암 대비를 맞춘다. 기존엔 "오늘" 칸만
@@ -133,6 +148,7 @@ function SavedPostRow({ post, onClick }) {
 // 아직 없어 더미 데이터로 자리만 채워둔 상태(위 PLACEHOLDER_* 참고).
 export default function MyPage() {
   const { t, i18n } = useTranslation(['mypage', 'common'])
+  const tt = useTitleText()
   const lang = i18n.resolvedLanguage || 'ko'
   // 요일 헤더 — 2023-01-01은 일요일
   const weekdayLabels = Array.from({ length: 7 }, (_, i) => formatDate(lang, new Date(2023, 0, 1 + i), { weekday: 'narrow' }))
@@ -451,6 +467,7 @@ export default function MyPage() {
                       <div
                         key={d.date || i}
                         className={`mypage-streak-cell${d.date === today ? ' mypage-streak-cell--today' : ''}`}
+                        data-level={streakCellLevel(d, today)}
                         style={{ background: streakCellColor(d, today) }}
                         title={d.date ? t('streak.cellTitle', { date: d.date, n: d.wordReviewCount ?? 0 }) : undefined}
                       >
@@ -484,8 +501,8 @@ export default function MyPage() {
                     <div className="mypage-status">{t('titlesCard.empty')}</div>
                   ) : (
                     pickHighestAchievedPerCategory(titles.categories).map((title) => (
-                      <span key={title.code} className="mypage-title-chip" title={title.categoryLabel}>
-                        {title.name}
+                      <span key={title.code} className="mypage-title-chip" title={tt.category(title.category, title.categoryLabel)}>
+                        {tt.name(title.code, title.name)}
                       </span>
                     ))
                   )}

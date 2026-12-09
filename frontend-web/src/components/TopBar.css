@@ -321,6 +321,13 @@
   border-radius: 10px;
   background: #e6ddcc;
   position: relative;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.home-toggle-track.is-on {
+  background: #7636f6;
 }
 .home-toggle-knob {
   width: 16px;
@@ -331,6 +338,10 @@
   top: 2px;
   left: 2px;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  transition: left 0.2s;
+}
+.home-toggle-track.is-on .home-toggle-knob {
+  left: 16px;
 }
 .home-profile-item--danger {
   color: #b0512f;

@@ -1,6 +1,6 @@
 :root {
-  /* 다크모드는 아직 실제로 구현 전이라, 브라우저가 임의로 폼 요소를
-     어둡게 렌더링하지 않도록 light로 고정. 다크모드 만들 때 여기서 전환. */
+  /* 기본은 light. 다크모드는 html[data-theme="dark"]일 때 styles/dark.css가
+     color-scheme: dark로 바꿔준다. */
   color-scheme: light;
 }
 

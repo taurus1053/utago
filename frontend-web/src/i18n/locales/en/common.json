@@ -56,6 +56,13 @@
     "title": "Notifications",
     "markAll": "Mark all as read",
     "empty": "No notifications yet.",
-    "justNow": "Just now"
+    "justNow": "Just now",
+    "msg": {
+      "FRIEND_REQUEST": "{{nickname}} sent you a friend request",
+      "FRIEND_ACCEPTED": "{{nickname}} accepted your friend request",
+      "POST_COMMENT": "{{nickname}} left a comment: {{post}}",
+      "POST_LIKE": "{{nickname}} liked your post: {{post}}",
+      "COMMENT_REPLY": "{{nickname}} replied: {{post}}"
+    }
   }
 }

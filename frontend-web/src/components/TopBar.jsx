@@ -6,6 +6,7 @@ import { startPageTransition } from '../utils/pageTransition'
 import { getLastKnownLandingHeroRect } from '../utils/landingHeroRect'
 import { useTranslation } from 'react-i18next'
 import { useDisplayLang } from '../i18n/useDisplayLang'
+import { useTheme } from '../theme'
 import LangSwitcher, { DISPLAY_LANGS } from './LangSwitcher'
 import NotificationBell from './NotificationBell'
 import './TopBar.css'
@@ -46,6 +47,7 @@ export default function TopBar({ showSearch = true, searchValue = '', onSearchCh
   // 페이지 표시 언어(모국어 설정과는 별개). 랜딩 페이지와 같은 저장소를 쓰는
   // i18n(src/i18n)이 선택/저장/적용을 전담한다.
   const [displayLang, setDisplayLang] = useDisplayLang()
+  const [theme, toggleTheme] = useTheme()
 
   const sidebarRef = useRef(null)
   const menuBtnRef = useRef(null)
@@ -315,9 +317,16 @@ export default function TopBar({ showSearch = true, searchValue = '', onSearchCh
               </svg>
               <span>{t('profileMenu.darkMode')}</span>
             </div>
-            <div className="home-toggle-track">
-              <div className="home-toggle-knob" />
-            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={theme === 'dark'}
+              aria-label={t('profileMenu.darkMode')}
+              className={`home-toggle-track${theme === 'dark' ? ' is-on' : ''}`}
+              onClick={toggleTheme}
+            >
+              <span className="home-toggle-knob" />
+            </button>
           </div>
           <a href="#support" className="home-profile-item">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#5b5346" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

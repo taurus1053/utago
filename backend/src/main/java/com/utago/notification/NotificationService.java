@@ -142,7 +142,7 @@ public class NotificationService {
             String targetUrl = n.getCustomTargetUrl() != null ? n.getCustomTargetUrl() : "/board";
             return new NotificationResponse(
                     n.getId(), n.getType().name(), label, "#5f26f3", "!",
-                    n.getCustomMessage(), targetUrl, n.isRead(), n.getCreatedAt());
+                    n.getCustomMessage(), targetUrl, n.isRead(), n.getCreatedAt(), null);
         }
 
         User actor = n.getActor();
@@ -163,7 +163,8 @@ public class NotificationService {
         };
         return new NotificationResponse(
                 n.getId(), n.getType().name(), actor.getNickname(), actor.getAvatarColor(), avatarInitial,
-                message, targetUrl, n.isRead(), n.getCreatedAt());
+                message, targetUrl, n.isRead(), n.getCreatedAt(),
+                n.getPost() != null ? n.getPost().getTitle() : null);
     }
 
     private String postTitle(Notification n) {

@@ -1,0 +1,2541 @@
+/* 자동 생성 파일 — scripts/gen-dark-css.py 로 만든다. 직접 고치지 말 것. 다크모드는 라이트 CSS를
+   그대로 두고, html[data-theme="dark"] 아래에서 색만 덮어쓰는 방식이다. */
+/* 기본 바탕/글자/폼 요소 */
+html[data-theme="dark"] { color-scheme: dark; }
+html[data-theme="dark"] body { background: #14110d; color: #f1ebdf; }
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select { color-scheme: dark; }
+html[data-theme="dark"] ::placeholder { color: #8f8574; }
+html[data-theme="dark"] .home-toggle-track.is-on { background: #7636f6; }
+html[data-theme="dark"] .home-sidebar { background: #1d1915; border-right: 1px solid #3d362c; box-shadow: 6px 0 28px rgba(0, 0, 0, 0.55); }
+/* 학습 스트릭 달력 — 칸 색/글씨 색이 JS 인라인 스타일이라 !important로 덮어쓴다(MyPage.jsx의 data-level) */
+html[data-theme="dark"] .mypage-streak-cell[data-level="0"] { background: #2a251f !important; }
+html[data-theme="dark"] .mypage-streak-cell[data-level="future"] { background: #1e1a16 !important; }
+html[data-theme="dark"] .mypage-streak-cell[data-level="1"] { background: #3b2c68 !important; }
+html[data-theme="dark"] .mypage-streak-cell[data-level="2"] { background: #5b3fb0 !important; }
+html[data-theme="dark"] .mypage-streak-cell[data-level="3"] { background: #7348e0 !important; }
+html[data-theme="dark"] .mypage-streak-cell[data-level="4"] { background: #8a54f2 !important; }
+html[data-theme="dark"] .mypage-streak-cell[data-level="5"] { background: #a06bff !important; }
+html[data-theme="dark"] .mypage-streak-cell[data-level="0"] .mypage-streak-cell-date { color: rgba(241, 235, 223, 0.5) !important; }
+html[data-theme="dark"] .mypage-streak-cell[data-level="future"] .mypage-streak-cell-date { color: rgba(241, 235, 223, 0.28) !important; }
+html[data-theme="dark"] .mypage-streak-cell[data-level="1"] .mypage-streak-cell-date,
+html[data-theme="dark"] .mypage-streak-cell[data-level="2"] .mypage-streak-cell-date { color: rgba(255, 255, 255, 0.85) !important; }
+html[data-theme="dark"] .mypage-streak-cell[data-level="3"] .mypage-streak-cell-date,
+html[data-theme="dark"] .mypage-streak-cell[data-level="4"] .mypage-streak-cell-date,
+html[data-theme="dark"] .mypage-streak-cell[data-level="5"] .mypage-streak-cell-date { color: #ffffff !important; }
+html[data-theme="dark"] .mypage-streak-cell--today { box-shadow: inset 0 0 0 1.5px #c3adff; }
+/* JSX에 직접 박힌 SVG 선/채움 색 */
+html[data-theme="dark"] svg [stroke="#5b5346"], html[data-theme="dark"] svg[stroke="#5b5346"],
+html[data-theme="dark"] svg [stroke="#6b5c46"], html[data-theme="dark"] svg[stroke="#6b5c46"] { stroke: #cfc5b3; }
+html[data-theme="dark"] svg[stroke="#201a14"], html[data-theme="dark"] svg [stroke="#201a14"] { stroke: #f1ebdf; }
+html[data-theme="dark"] svg[stroke="#a89c86"], html[data-theme="dark"] svg [stroke="#a89c86"],
+html[data-theme="dark"] svg[stroke="#8a7f6e"], html[data-theme="dark"] svg [stroke="#8a7f6e"] { stroke: #9b917f; }
+html[data-theme="dark"] svg[stroke="#7636f6"], html[data-theme="dark"] svg [stroke="#7636f6"],
+html[data-theme="dark"] svg[stroke="#7636F6"], html[data-theme="dark"] svg [stroke="#7636F6"] { stroke: #a98bff; }
+
+/* components/ConfirmModal.css */
+html[data-theme="dark"] .confirm-modal {
+  background: #161616;
+}
+html[data-theme="dark"] .confirm-modal-title {
+  color: #efedeb;
+}
+html[data-theme="dark"] .confirm-modal-sub {
+  color: #9e988d;
+}
+html[data-theme="dark"] .confirm-modal-cancel-btn {
+  border: 1px solid #343434;
+  background: #161616;
+  color: #cac8c3;
+}
+html[data-theme="dark"] .confirm-modal-cancel-btn:hover {
+  border-color: #451eab;
+}
+
+/* components/DatePicker.css */
+html[data-theme="dark"] .dp-trigger {
+  border: 1px solid #4c4436;
+  background: #161616;
+}
+html[data-theme="dark"] .dp-trigger:hover {
+  border-color: #451eab;
+}
+html[data-theme="dark"] .dp-trigger-value {
+  color: #efedeb;
+}
+html[data-theme="dark"] .dp-trigger-placeholder {
+  color: #928b80;
+}
+html[data-theme="dark"] .dp-popover {
+  background: #161616;
+}
+html[data-theme="dark"] .dp-nav-btn {
+  color: #cac8c3;
+}
+html[data-theme="dark"] .dp-nav-btn:hover {
+  background: #150b2a;
+  color: #a47df2;
+}
+html[data-theme="dark"] .dp-header-label {
+  color: #efedeb;
+}
+html[data-theme="dark"] .dp-header-label:hover {
+  background: #150b2a;
+  color: #a47df2;
+}
+html[data-theme="dark"] .dp-header-label--static:hover {
+  color: #efedeb;
+}
+html[data-theme="dark"] .dp-weekday {
+  color: #928b80;
+}
+html[data-theme="dark"] .dp-day {
+  color: #efedeb;
+}
+html[data-theme="dark"] .dp-day:hover {
+  background: #150b2a;
+}
+html[data-theme="dark"] .dp-day--today {
+  border: 1.5px solid #451eab;
+}
+html[data-theme="dark"] .dp-footer {
+  border-top: 1px solid #453f2c;
+}
+html[data-theme="dark"] .dp-footer-btn {
+  border: 1px solid #4c4436;
+  background: #161616;
+  color: #cac8c3;
+}
+html[data-theme="dark"] .dp-footer-btn:hover {
+  border-color: #451eab;
+}
+html[data-theme="dark"] .dp-year {
+  color: #efedeb;
+}
+html[data-theme="dark"] .dp-year:hover {
+  background: #150b2a;
+}
+html[data-theme="dark"] .dp-month {
+  background: #252116;
+  color: #efedeb;
+}
+html[data-theme="dark"] .dp-month:hover {
+  background: #150b2a;
+}
+
+/* components/LangSwitcher.css */
+html[data-theme="dark"] .lang-switcher-trigger {
+  border: 1px solid #4c4436;
+  background: #161616;
+  color: #cac8c3;
+}
+html[data-theme="dark"] .lang-switcher-trigger:hover {
+  border-color: #451eab;
+}
+html[data-theme="dark"] .lang-switcher-trigger svg:first-child {
+  color: #9e988d;
+}
+html[data-theme="dark"] .lang-switcher-chevron {
+  color: #9e988d;
+}
+html[data-theme="dark"] .lang-switcher-menu {
+  background: #161616;
+}
+html[data-theme="dark"] .lang-switcher-option {
+  color: #cac8c3;
+}
+html[data-theme="dark"] .lang-switcher-option:hover {
+  background: #1f1f1f;
+}
+html[data-theme="dark"] .lang-switcher-option--active {
+  background: #150b2a;
+  color: #9e7ef1;
+}
+html[data-theme="dark"] .home-topbar .lang-switcher-trigger {
+  border: 1px solid rgba(38, 38, 38, 0.28);
+  background: rgba(22, 22, 22, 0.12);
+}
+html[data-theme="dark"] .home-topbar .lang-switcher-trigger:hover {
+  border-color: rgba(38, 38, 38, 0.5);
+}
+html[data-theme="dark"] .home-topbar .lang-switcher-trigger[aria-expanded='true'] {
+  border-color: #262626;
+}
+
+/* components/NotificationBell.css */
+html[data-theme="dark"] .notif-dropdown {
+  background: #161616;
+}
+html[data-theme="dark"] .notif-dropdown-header {
+  color: #efedeb;
+}
+html[data-theme="dark"] .notif-mark-all-btn {
+  color: #a47df2;
+}
+html[data-theme="dark"] .notif-empty {
+  color: #9e988d;
+}
+html[data-theme="dark"] .notif-item:hover {
+  background: #150b2a;
+}
+html[data-theme="dark"] .notif-item--unread {
+  background: #140a27;
+}
+html[data-theme="dark"] .notif-item-avatar {
+  color: #efedeb;
+}
+html[data-theme="dark"] .notif-item-message {
+  color: #efedeb;
+}
+html[data-theme="dark"] .notif-item-time {
+  color: #9e988d;
+}
+
+/* components/PageTransitionOverlay.css */
+html[data-theme="dark"] .page-transition-overlay-circle {
+  background: rgba(22, 22, 22, 0.08);
+}
+
+/* components/ReportModal.css */
+html[data-theme="dark"] .report-modal {
+  background: #161616;
+}
+html[data-theme="dark"] .report-modal-title {
+  color: #efedeb;
+}
+html[data-theme="dark"] .report-modal-sub {
+  color: #9e988d;
+}
+html[data-theme="dark"] .report-modal-reason {
+  color: #efedeb;
+}
+html[data-theme="dark"] .report-modal-detail {
+  border: 1px solid #343434;
+  color: #efedeb;
+}
+html[data-theme="dark"] .report-modal-detail:focus {
+  border-color: #451eab;
+}
+html[data-theme="dark"] .report-modal-error {
+  color: #e89d87;
+}
+html[data-theme="dark"] .report-modal-cancel-btn {
+  border: 1px solid #343434;
+  background: #161616;
+  color: #cac8c3;
+}
+html[data-theme="dark"] .report-modal-cancel-btn:hover {
+  border-color: #451eab;
+}
+
+/* components/TopBar.css */
+html[data-theme="dark"] .home-search input {
+  background: #161616;
+  color: #efedeb;
+}
+html[data-theme="dark"] .home-avatar-btn {
+  border: 2px solid rgba(38, 38, 38, 0.55);
+}
+html[data-theme="dark"] .home-topbar-login {
+  background: rgba(22, 22, 22, 0.18);
+}
+html[data-theme="dark"] .home-topbar-login:hover {
+  background: rgba(22, 22, 22, 0.28);
+}
+html[data-theme="dark"] .home-sidebar {
+  background: #161616;
+}
+html[data-theme="dark"] .home-sidebar-link {
+  color: #e1deda;
+}
+html[data-theme="dark"] .home-sidebar-link:hover {
+  background: #150b2a;
+  color: #a47df2;
+}
+html[data-theme="dark"] .home-sidebar-divider {
+  background: #362e1f;
+}
+html[data-theme="dark"] .home-sidebar-darkmode {
+  border: 1px solid #4c4436;
+  background: #161616;
+  color: #cac8c3;
+}
+html[data-theme="dark"] .home-sidebar-darkmode:hover {
+  border-color: #451eab;
+  background: #150b2a;
+  color: #a47df2;
+}
+html[data-theme="dark"] .home-sidebar-logout:hover {
+  background: #280e0e;
+  color: #e1968e;
+}
+html[data-theme="dark"] .home-profile-dropdown {
+  background: #161616;
+}
+html[data-theme="dark"] .home-profile-name {
+  color: #efedeb;
+}
+html[data-theme="dark"] .home-profile-email {
+  color: #9e988d;
+}
+html[data-theme="dark"] .home-profile-divider {
+  background: #332b1d;
+}
+html[data-theme="dark"] .home-profile-item {
+  color: #efedeb;
+}
+html[data-theme="dark"] .home-profile-item-value {
+  color: #9e988d;
+}
+html[data-theme="dark"] .home-toggle-track {
+  background: #362f23;
+}
+html[data-theme="dark"] .home-toggle-knob {
+  background: #161616;
+}
+html[data-theme="dark"] .home-profile-item--danger {
+  color: #dda692;
+}
+html[data-theme="dark"] .home-profile-item--danger svg {
+  stroke: #dda692;
+}
+html[data-theme="dark"] .app-subbar {
+  background: #161616;
+  border-bottom: 1px solid #343434;
+}
+html[data-theme="dark"] .app-subbar-back {
+  color: #efedeb;
+}
+html[data-theme="dark"] .app-subbar-back:hover {
+  background: #1b0b2d;
+}
+html[data-theme="dark"] .app-subbar-title {
+  color: #efedeb;
+}
+
+/* pages/AddSong.css */
+html[data-theme="dark"] .add-song-page {
+  background: #161616;
+}
+html[data-theme="dark"] .add-song-notice {
+  background: #1b0b2d;
+  border: 1px solid #5a29a1;
+  color: #ac9cd4;
+}
+html[data-theme="dark"] .add-song-notice--warn {
+  background: #2e1911;
+  color: #dda692;
+}
+html[data-theme="dark"] .add-song-notice--warn a {
+  color: #e1a48e;
+}
+html[data-theme="dark"] .add-song-section {
+  background: #161616;
+  border: 1px solid #343434;
+}
+html[data-theme="dark"] .add-song-lookup-desc {
+  color: #ada9a3;
+}
+html[data-theme="dark"] .add-song-lookup-row input {
+  border: 1px solid #343434;
+  background: #19191b;
+  color: #efedeb;
+}
+html[data-theme="dark"] .add-song-existing-match {
+  background: #142a11;
+  color: #9bd4a6;
+}
+html[data-theme="dark"] .add-song-existing-match a {
+  color: #98d7a4;
+}
+html[data-theme="dark"] .add-song-label {
+  color: #ada9a3;
+}
+html[data-theme="dark"] .add-song-field input,
+html[data-theme="dark"] .add-song-field select {
+  border: 1px solid #343434;
+  background: #19191b;
+  color: #efedeb;
+}
+html[data-theme="dark"] .add-song-add-line {
+  color: #9e7ef1;
+}
+html[data-theme="dark"] .add-song-translate-btn {
+  border: 1px solid #5a29a1;
+  background: #1b0b2d;
+  color: #ac9cd4;
+}
+html[data-theme="dark"] .add-song-translate-notice--success {
+  background: #142a11;
+  color: #9bd4a6;
+}
+html[data-theme="dark"] .add-song-translate-notice--error {
+  background: #2e1911;
+  color: #dda692;
+}
+html[data-theme="dark"] .add-song-lyrics-textarea {
+  border: 1px solid #343434;
+  background: #19191b;
+  color: #efedeb;
+}
+html[data-theme="dark"] .add-song-lyrics-empty-hint {
+  color: #828282;
+  background: #19191b;
+  border: 1px dashed #343434;
+}
+html[data-theme="dark"] .add-song-lyric-row {
+  border-bottom: 1px dashed #343434;
+}
+html[data-theme="dark"] .add-song-lyric-row-original {
+  color: #efedeb;
+}
+html[data-theme="dark"] .add-song-lyric-row-num {
+  color: #828282;
+}
+html[data-theme="dark"] .add-song-lyric-row-translation {
+  border: 1px solid #343434;
+  background: #19191b;
+  color: #d6d0c7;
+}
+html[data-theme="dark"] .add-song-lookup-linked {
+  background: #142a11;
+  color: #9bd4a6;
+}
+html[data-theme="dark"] .add-song-error {
+  background: #2e1911;
+  color: #dda692;
+}
+
+/* pages/AdminTranslations.css */
+html[data-theme="dark"] .admin-tr-page {
+  background: #261e0f;
+}
+html[data-theme="dark"] .admin-tr-back:hover {
+  background: rgba(22, 22, 22, 0.15);
+}
+html[data-theme="dark"] .admin-tr-status {
+  color: #ada9a3;
+}
+html[data-theme="dark"] .admin-tr-status a {
+  color: #9e7ef1;
+}
+html[data-theme="dark"] .admin-tr-notice {
+  background: #1b0b2d;
+  border: 1px solid #5a29a1;
+  color: #ac9cd4;
+}
+html[data-theme="dark"] .admin-tr-section {
+  background: #161616;
+  border: 1px solid #49402e;
+}
+html[data-theme="dark"] .admin-tr-label {
+  color: #ada9a3;
+}
+html[data-theme="dark"] .admin-tr-mode-toggle {
+  border: 1px solid #5a29a1;
+  background: #1b0b2d;
+  color: #ac9cd4;
+}
+html[data-theme="dark"] .admin-tr-mode-toggle:hover {
+  background: #1d0f32;
+}
+html[data-theme="dark"] .admin-tr-bulk-desc {
+  color: #ada9a3;
+}
+html[data-theme="dark"] .admin-tr-bulk-count {
+  color: #ada9a3;
+}
+html[data-theme="dark"] .admin-tr-bulk-count--warn {
+  color: #dda692;
+}
+html[data-theme="dark"] .admin-tr-add-form select,
+html[data-theme="dark"] .admin-tr-add-form textarea,
+html[data-theme="dark"] .admin-tr-add-form input {
+  border: 1px solid #49402e;
+  background: #231d0f;
+  color: #efedeb;
+}
+html[data-theme="dark"] .admin-tr-notice-inline--success {
+  background: #142a11;
+  color: #9bd4a6;
+}
+html[data-theme="dark"] .admin-tr-notice-inline--error {
+  background: #2e1911;
+  color: #dda692;
+}
+html[data-theme="dark"] .admin-tr-filter-row select {
+  border: 1px solid #49402e;
+  background: #231d0f;
+  color: #efedeb;
+}
+html[data-theme="dark"] .admin-tr-search-form input {
+  border: 1px solid #49402e;
+  background: #231d0f;
+  color: #efedeb;
+}
+html[data-theme="dark"] .admin-tr-search-form button {
+  background: #1b0b2d;
+  color: #ac9cd4;
+}
+html[data-theme="dark"] .admin-tr-row {
+  border-bottom: 1px dashed #49402e;
+}
+html[data-theme="dark"] .admin-tr-badge {
+  background: #1b0b2d;
+  color: #ac9cd4;
+}
+html[data-theme="dark"] .admin-tr-badge--admin {
+  background: #142a11;
+  color: #9bd4a6;
+}
+html[data-theme="dark"] .admin-tr-badge--ai {
+  background: #30220f;
+  color: #e3bf8c;
+}
+html[data-theme="dark"] .admin-tr-row-original {
+  color: #efedeb;
+}
+html[data-theme="dark"] .admin-tr-row-translation {
+  color: #d6d0c7;
+  background: #231d0f;
+}
+html[data-theme="dark"] .admin-tr-row-translation:hover {
+  border-color: #5a29a1;
+}
+html[data-theme="dark"] .admin-tr-row-edit textarea {
+  background: #231d0f;
+  color: #efedeb;
+}
+html[data-theme="dark"] .admin-tr-btn-ghost {
+  color: #dda692 !important;
+}
+html[data-theme="dark"] .admin-tr-row-genre-label {
+  color: #ada9a3;
+}
+html[data-theme="dark"] .admin-tr-row-genre select {
+  border: 1px solid #5a29a1;
+  background: #1b0b2d;
+  color: #ac9cd4;
+}
+html[data-theme="dark"] .admin-tr-row-genre select.unset {
+  background: #231d0f;
+  color: #ada9a3;
+  border-color: #49402e;
+}
+html[data-theme="dark"] .admin-tr-row-genre-saved {
+  color: #9bd4a6;
+}
+html[data-theme="dark"] .admin-tr-checkbox-label {
+  color: #ac9cd4;
+}
+html[data-theme="dark"] .admin-tr-pagination {
+  color: #ada9a3;
+}
+html[data-theme="dark"] .admin-tr-pagination button {
+  border: 1px solid #49402e;
+  background: #231d0f;
+  color: #efedeb;
+}
+
+/* pages/BoardDetail.css */
+html[data-theme="dark"] .board-detail-page {
+  background: #161616;
+}
+html[data-theme="dark"] .board-detail-status {
+  color: #9e988d;
+}
+html[data-theme="dark"] .board-detail-status--error {
+  color: #dda692;
+}
+html[data-theme="dark"] .board-detail-back-link {
+  color: #9e988d;
+}
+html[data-theme="dark"] .board-detail-back-link:hover {
+  color: #cac8c3;
+}
+html[data-theme="dark"] .board-detail-title {
+  color: #efedeb;
+}
+html[data-theme="dark"] .board-detail-top {
+  color: #9e988d;
+}
+html[data-theme="dark"] .board-detail-author-avatar {
+  background: #1d1d1d;
+  color: #cac8c3;
+}
+html[data-theme="dark"] .board-detail-badge {
+  color: #a47df2;
+  background: #150b2a;
+}
+html[data-theme="dark"] .board-detail-author {
+  color: #cac8c3;
+}
+html[data-theme="dark"] .board-detail-delete-link {
+  color: #dda692;
+}
+html[data-theme="dark"] .board-detail-divider {
+  border-top: 1px solid #3a372f;
+}
+html[data-theme="dark"] .board-detail-body {
+  color: #dfdcd9;
+}
+html[data-theme="dark"] .board-detail-wordbook-card {
+  background: #1a1a1a;
+}
+html[data-theme="dark"] .board-detail-wordbook-emoji {
+  background: #1d1d1d;
+}
+html[data-theme="dark"] .board-detail-wordbook-name {
+  color: #efedeb;
+}
+html[data-theme="dark"] .board-detail-wordbook-meta {
+  color: #9e988d;
+}
+html[data-theme="dark"] .board-detail-wordbook-preview {
+  color: #bebbb7;
+}
+html[data-theme="dark"] .board-detail-download-btn {
+  background: #161616;
+  color: #efedeb;
+}
+html[data-theme="dark"] .board-detail-download-error {
+  color: #dda692;
+}
+html[data-theme="dark"] .board-detail-actions {
+  border-top: 1px solid #3a372f;
+  border-bottom: 1px solid #3a372f;
+}
+html[data-theme="dark"] .board-detail-like-btn {
+  color: #cac8c3;
+}
+html[data-theme="dark"] .board-detail-like-btn--active {
+  color: #e68aa3;
+}
+html[data-theme="dark"] .board-detail-comment-count {
+  color: #9e988d;
+}
+html[data-theme="dark"] .board-detail-save-btn {
+  color: #9e988d;
+}
+html[data-theme="dark"] .board-detail-save-btn--active {
+  color: #efedeb;
+}
+html[data-theme="dark"] .board-detail-comment-empty {
+  color: #9e988d;
+}
+html[data-theme="dark"] .board-detail-comment-avatar {
+  background: #1d1d1d;
+  color: #cac8c3;
+}
+html[data-theme="dark"] .board-detail-comment-author {
+  color: #efedeb;
+}
+html[data-theme="dark"] .board-detail-comment-delete {
+  color: #9e988d;
+}
+html[data-theme="dark"] .board-detail-comment-content {
+  color: #dfdcd9;
+}
+html[data-theme="dark"] .board-detail-comment-form input {
+  border: 1px solid #343434;
+}
+html[data-theme="dark"] .board-detail-comment-reply-toggle {
+  color: #9e988d;
+}
+html[data-theme="dark"] .board-detail-reply-form input {
+  border: 1px solid #343434;
+}
+
+/* pages/BoardList.css */
+html[data-theme="dark"] .board-page {
+  background: #161616;
+}
+html[data-theme="dark"] .board-title {
+  color: #efedeb;
+}
+html[data-theme="dark"] .board-write-btn {
+  border: 1px solid #3f3f3f;
+  background: #161616;
+  color: #efedeb;
+}
+html[data-theme="dark"] .board-write-btn:hover {
+  background: #1a1a1a;
+}
+html[data-theme="dark"] .board-toolbar {
+  border-bottom: 1px solid #3a372f;
+}
+html[data-theme="dark"] .board-sort-tab {
+  color: #9e988d;
+}
+html[data-theme="dark"] .board-sort-tab--active {
+  color: #efedeb;
+}
+html[data-theme="dark"] .board-search {
+  border: 1px solid #343434;
+  color: #9e988d;
+}
+html[data-theme="dark"] .board-search input {
+  color: #efedeb;
+}
+html[data-theme="dark"] .board-status {
+  color: #9e988d;
+}
+html[data-theme="dark"] .board-status--error {
+  color: #dda692;
+}
+html[data-theme="dark"] .board-card {
+  border: 1px solid #3a372f;
+}
+html[data-theme="dark"] .board-card:hover {
+  border-color: #535048;
+}
+html[data-theme="dark"] .board-card-top {
+  color: #9e988d;
+}
+html[data-theme="dark"] .board-card-badge {
+  color: #a47df2;
+  background: #150b2a;
+}
+html[data-theme="dark"] .board-card-author {
+  color: #cac8c3;
+}
+html[data-theme="dark"] .board-card-title {
+  color: #efedeb;
+}
+html[data-theme="dark"] .board-card-summary {
+  color: #bebbb7;
+}
+html[data-theme="dark"] .board-card-wordbook-chip {
+  background: #1d1d1d;
+}
+html[data-theme="dark"] .board-card-wordbook-name {
+  color: #efedeb;
+}
+html[data-theme="dark"] .board-card-wordbook-count {
+  color: #ada9a3;
+}
+html[data-theme="dark"] .board-card-stats {
+  color: #ada9a3;
+  border-top: 1px solid #343434;
+}
+
+/* pages/BoardWrite.css */
+html[data-theme="dark"] .board-write-page {
+  background: #161616;
+}
+html[data-theme="dark"] .board-write-title {
+  color: #efedeb;
+}
+html[data-theme="dark"] .board-write-status {
+  color: #9e988d;
+}
+html[data-theme="dark"] .board-write-label {
+  color: #cac8c3;
+}
+html[data-theme="dark"] .board-write-field select,
+html[data-theme="dark"] .board-write-field input,
+html[data-theme="dark"] .board-write-field textarea {
+  border: 1px solid #343434;
+  color: #efedeb;
+}
+html[data-theme="dark"] .wordbook-picker-trigger {
+  border: 1px solid #343434;
+  background: #161616;
+}
+html[data-theme="dark"] .wordbook-picker-trigger:hover {
+  border-color: #414141;
+}
+html[data-theme="dark"] .wordbook-picker-name {
+  color: #efedeb;
+}
+html[data-theme="dark"] .wordbook-picker-count {
+  color: #9e988d;
+}
+html[data-theme="dark"] .wordbook-picker-chevron {
+  color: #9e988d;
+}
+html[data-theme="dark"] .wordbook-picker-menu {
+  background: #161616;
+}
+html[data-theme="dark"] .wordbook-picker-option:hover {
+  background: #1f1f1f;
+}
+html[data-theme="dark"] .wordbook-picker-option--active {
+  background: #150b2a;
+}
+html[data-theme="dark"] .wordbook-picker-option--active .wordbook-picker-name {
+  color: #9e7ef1;
+}
+html[data-theme="dark"] .board-write-error {
+  color: #dda692;
+}
+html[data-theme="dark"] .board-write-cancel {
+  border: 1px solid #3f3f3f;
+  background: #161616;
+  color: #cac8c3;
+}
+
+/* pages/Credits.css */
+html[data-theme="dark"] .credits-page {
+  background: #221d14;
+  color: #e7e4e2;
+}
+html[data-theme="dark"] .credits-back {
+  color: #9992de;
+}
+html[data-theme="dark"] .credits-lead {
+  color: #bebab6;
+}
+html[data-theme="dark"] .credits-section {
+  background: #161616;
+}
+html[data-theme="dark"] .credits-section a {
+  color: #9992de;
+}
+
+/* pages/Friends.css */
+html[data-theme="dark"] .friends-page {
+  background: #161616;
+}
+html[data-theme="dark"] .friends-title {
+  color: #efedeb;
+}
+html[data-theme="dark"] .friends-sub {
+  color: #ada9a3;
+}
+html[data-theme="dark"] .friends-search-bar {
+  border: 1px solid #343434;
+  color: #9e988d;
+}
+html[data-theme="dark"] .friends-search-bar input {
+  color: #efedeb;
+}
+html[data-theme="dark"] .friends-card {
+  border: 1px solid #343434;
+}
+html[data-theme="dark"] .friends-card-head h2 {
+  color: #efedeb;
+}
+html[data-theme="dark"] .friends-count {
+  color: #a47df2;
+  background: #150b2a;
+}
+html[data-theme="dark"] .friends-empty {
+  color: #9e988d;
+}
+html[data-theme="dark"] .friends-row {
+  border-top: 1px solid #343434;
+}
+html[data-theme="dark"] .friends-row-name {
+  color: #efedeb;
+}
+html[data-theme="dark"] .friends-row-sub {
+  color: #ada9a3;
+}
+html[data-theme="dark"] .friends-avatar {
+  color: #efedeb;
+}
+html[data-theme="dark"] .friends-btn--outline {
+  background: #161616;
+  color: #cac8c3;
+  border: 1px solid #3f3f3f;
+}
+html[data-theme="dark"] .friends-btn--ghost {
+  color: #9e988d;
+}
+html[data-theme="dark"] .friends-btn--disabled {
+  background: #1d1d1d;
+  color: #9e988d;
+}
+html[data-theme="dark"] .friends-friend-card {
+  border: 1px solid #343434;
+}
+html[data-theme="dark"] .friends-remove-btn {
+  color: #7c776b;
+}
+html[data-theme="dark"] .friends-remove-btn:hover {
+  color: #dda692;
+}
+
+/* pages/Grammar.css */
+html[data-theme="dark"] .grammar-page {
+  background: #161616;
+}
+html[data-theme="dark"] .grammar-status {
+  color: #9e988d;
+}
+html[data-theme="dark"] .grammar-status--error {
+  color: #dda692;
+}
+html[data-theme="dark"] .grammar-title {
+  color: #efedeb;
+}
+html[data-theme="dark"] .grammar-subtitle {
+  color: #9e988d;
+}
+html[data-theme="dark"] .grammar-level-tab {
+  border: 1px solid #343434;
+  background: #161616;
+  color: #c8c2bb;
+}
+html[data-theme="dark"] .grammar-level-tab:hover {
+  background: #130a27;
+}
+html[data-theme="dark"] .grammar-card {
+  background: #161616;
+  border: 1px solid #343434;
+}
+html[data-theme="dark"] .grammar-card-pattern {
+  color: #9e7ef1;
+}
+html[data-theme="dark"] .grammar-card-meaning {
+  color: #cac8c3;
+}
+html[data-theme="dark"] .grammar-card-badge {
+  color: #9e7ef1;
+  background: #180b2d;
+}
+html[data-theme="dark"] .grammar-detail-level {
+  color: #9e7ef1;
+  background: #180b2d;
+}
+html[data-theme="dark"] .grammar-detail-pattern {
+  color: #efedeb;
+}
+html[data-theme="dark"] .grammar-detail-meaning {
+  color: #cac8c3;
+}
+html[data-theme="dark"] .grammar-detail-structure {
+  color: #c8c2bb;
+  background: #1a1a1a;
+}
+html[data-theme="dark"] .grammar-detail-explanation {
+  color: #dfdcd9;
+}
+html[data-theme="dark"] .grammar-detail-example {
+  background: #1a1a1a;
+}
+html[data-theme="dark"] .grammar-detail-example-original {
+  color: #dfdcd9;
+}
+html[data-theme="dark"] .grammar-detail-example-translation {
+  color: #ada9a3;
+}
+html[data-theme="dark"] .grammar-learned-btn {
+  background: #161616;
+  color: #9e7ef1;
+}
+html[data-theme="dark"] .grammar-learned-btn:hover {
+  background: #130a27;
+}
+html[data-theme="dark"] .grammar-detail-login-hint {
+  color: #9e988d;
+}
+html[data-theme="dark"] .grammar-detail-songs-title {
+  color: #efedeb;
+}
+html[data-theme="dark"] .grammar-detail-song-item {
+  background: #161616;
+  border: 1px solid #343434;
+}
+html[data-theme="dark"] .grammar-detail-song-title {
+  color: #dfdcd9;
+}
+html[data-theme="dark"] .grammar-detail-song-artist {
+  color: #9e988d;
+}
+
+/* pages/Home.css */
+html[data-theme="dark"] .home-page {
+  background: #161616;
+}
+html[data-theme="dark"] .home-hero-progress-track {
+  background: rgba(22, 22, 22, 0.25);
+}
+html[data-theme="dark"] .home-hero-progress-fill {
+  background: #161616;
+}
+html[data-theme="dark"] .home-hero-pill {
+  background: rgba(22, 22, 22, 0.18);
+}
+html[data-theme="dark"] .home-hero-empty {
+  background: #252118;
+  border: 1.5px dashed #514a39;
+}
+html[data-theme="dark"] .home-hero-empty-icon {
+  background: #332b1d;
+}
+html[data-theme="dark"] .home-hero-empty-title {
+  color: #cac8c3;
+}
+html[data-theme="dark"] .home-hero-empty-sub {
+  color: #9e988d;
+}
+html[data-theme="dark"] .home-lang-filter {
+  border: 1px solid #4c4436;
+  background: #161616;
+  color: #cac8c3;
+}
+html[data-theme="dark"] .home-word-card {
+  background: #161616;
+  border: 1px solid #49402e;
+}
+html[data-theme="dark"] .home-word-refresh-btn {
+  background: #282216;
+  color: #ada9a3;
+}
+html[data-theme="dark"] .home-word-refresh-btn:hover:not(:disabled) {
+  background: #221828;
+  color: #9e7ef1;
+}
+html[data-theme="dark"] .home-word-status {
+  color: #9e988d;
+}
+html[data-theme="dark"] .home-word-status--error {
+  color: #dda692;
+}
+html[data-theme="dark"] .home-word-status a {
+  color: #9e7ef1;
+}
+html[data-theme="dark"] .home-lyric-original {
+  color: #efedeb;
+}
+html[data-theme="dark"] .home-lyric-translation {
+  color: #cac8c3;
+}
+html[data-theme="dark"] .home-lyric-source {
+  color: #9e988d;
+}
+html[data-theme="dark"] .home-lyric-words {
+  border-top: 1px solid #41392b;
+}
+html[data-theme="dark"] .home-lyric-word-lemma {
+  color: #efedeb;
+}
+html[data-theme="dark"] .home-lyric-word-reading {
+  color: #dda692;
+}
+html[data-theme="dark"] .home-lyric-word-meaning {
+  color: #ada9a3;
+}
+html[data-theme="dark"] .home-lyric-words-more {
+  color: #8f8675;
+}
+html[data-theme="dark"] .home-song-of-day-cover {
+  background-color: #312c23;
+}
+html[data-theme="dark"] .home-song-of-day-title {
+  color: #efedeb;
+}
+html[data-theme="dark"] .home-song-of-day-artist {
+  color: #9e988d;
+}
+html[data-theme="dark"] .home-song-of-day-cta {
+  color: #9e7ef1;
+}
+html[data-theme="dark"] .home-section-title {
+  color: #efedeb;
+}
+html[data-theme="dark"] .home-section-more,
+html[data-theme="dark"] .home-section-count {
+  color: #9e988d;
+}
+html[data-theme="dark"] .home-section-add-song {
+  color: #9e7ef1;
+}
+html[data-theme="dark"] .home-popular-card {
+  background: #161616;
+  border: 1px solid #49402e;
+}
+html[data-theme="dark"] .home-popular-rank {
+  color: #89785c;
+}
+html[data-theme="dark"] .home-popular-title {
+  color: #efedeb;
+}
+html[data-theme="dark"] .home-popular-artist {
+  color: #9e988d;
+}
+html[data-theme="dark"] .home-song-card {
+  background: #161616;
+  border: 1px solid #49402e;
+}
+html[data-theme="dark"] .home-song-title {
+  color: #efedeb;
+}
+html[data-theme="dark"] .home-song-artist {
+  color: #9e988d;
+}
+html[data-theme="dark"] .home-song-error,
+html[data-theme="dark"] .home-song-empty {
+  color: #9e988d;
+  background: #161616;
+  border: 1px solid #49402e;
+}
+html[data-theme="dark"] .home-footer a {
+  color: #928b80;
+}
+
+/* pages/Landing.css */
+html[data-theme="dark"] .landing-page {
+  background: #161616;
+  color: #efedeb;
+}
+html[data-theme="dark"] .landing-login-btn {
+  border: 1px solid #4c4436;
+  background: #161616;
+  color: #cac8c3;
+}
+html[data-theme="dark"] .landing-hero-circle {
+  background: rgba(22, 22, 22, 0.08);
+}
+html[data-theme="dark"] .landing-cta-btn {
+  background: #161616;
+  color: #9e7ef1;
+}
+html[data-theme="dark"] .landing-popular {
+  background: #252014;
+}
+html[data-theme="dark"] .landing-popular-title {
+  color: #efedeb;
+}
+html[data-theme="dark"] .landing-marquee-song-title {
+  color: #efedeb;
+}
+html[data-theme="dark"] .landing-marquee-song-artist {
+  color: #9e988d;
+}
+html[data-theme="dark"] .landing-features {
+  background: #252014;
+}
+html[data-theme="dark"] .landing-features-title {
+  color: #efedeb;
+}
+html[data-theme="dark"] .landing-feature-card {
+  background: #161616;
+  border: 1px solid #49402e;
+}
+html[data-theme="dark"] .landing-feature-icon {
+  background: #150b2a;
+}
+html[data-theme="dark"] .landing-feature-text-title {
+  color: #efedeb;
+}
+html[data-theme="dark"] .landing-feature-text-desc {
+  color: #b6b3ad;
+}
+html[data-theme="dark"] .landing-bottom-cta {
+  background: #161616;
+}
+html[data-theme="dark"] .landing-bottom-cta-title {
+  color: #efedeb;
+}
+html[data-theme="dark"] .landing-bottom-cta-subtitle {
+  color: #9e988d;
+}
+html[data-theme="dark"] .landing-footer {
+  color: #928b80;
+  background: #161616;
+}
+
+/* pages/Login.css */
+html[data-theme="dark"] .login-page {
+  background: #161616;
+}
+html[data-theme="dark"] .login-brand-circle {
+  background: rgba(22, 22, 22, 0.08);
+}
+html[data-theme="dark"] .login-back-btn {
+  color: #b6b3ad;
+}
+html[data-theme="dark"] .login-back-btn:hover {
+  color: #cac8c3;
+  background: #150b2a;
+}
+html[data-theme="dark"] .login-title {
+  color: #efedeb;
+}
+html[data-theme="dark"] .login-subtitle {
+  color: #9e988d;
+}
+html[data-theme="dark"] .login-label {
+  color: #cac8c3;
+}
+html[data-theme="dark"] .login-field input {
+  border: 1px solid #4c4436;
+  background: #161616;
+  color: #efedeb;
+}
+html[data-theme="dark"] .login-field input::placeholder {
+  color: #928b80;
+}
+html[data-theme="dark"] .login-error {
+  color: #dda692;
+  background: #301f0f;
+}
+html[data-theme="dark"] .login-forgot-link {
+  color: #a47df2;
+}
+html[data-theme="dark"] .login-divider-line {
+  background: #332b1d;
+}
+html[data-theme="dark"] .login-divider span {
+  color: #9e988d;
+}
+html[data-theme="dark"] .login-google {
+  border: 1px solid #4c4436;
+  background: #161616;
+  color: #cac8c3;
+}
+html[data-theme="dark"] .login-google-notice {
+  color: #9e988d;
+}
+html[data-theme="dark"] .login-signup-row {
+  color: #9e988d;
+}
+html[data-theme="dark"] .login-signup-link {
+  color: #a47df2;
+}
+
+/* pages/MyPage.css */
+html[data-theme="dark"] .mypage-page {
+  background: #161616;
+}
+html[data-theme="dark"] .mypage-status {
+  color: #9e988d;
+}
+html[data-theme="dark"] .mypage-status--error {
+  color: #dda692;
+}
+html[data-theme="dark"] .mypage-profile-card {
+  background: #161616;
+  border: 1px solid #343434;
+}
+html[data-theme="dark"] .mypage-avatar {
+  color: #efedeb;
+}
+html[data-theme="dark"] .mypage-profile-name {
+  color: #efedeb;
+}
+html[data-theme="dark"] .mypage-profile-title {
+  color: #a47df2;
+  background: #150b2a;
+}
+html[data-theme="dark"] .mypage-flag-badge {
+  background: #161616;
+}
+html[data-theme="dark"] .mypage-profile-flag-label {
+  color: #ada9a3;
+}
+html[data-theme="dark"] .mypage-profile-status {
+  color: #cac8c3;
+}
+html[data-theme="dark"] .mypage-profile-edit-btn {
+  border: 1px solid #3a3a3a;
+  background: #161616;
+  color: #cac8c3;
+}
+html[data-theme="dark"] .mypage-profile-edit-btn:hover {
+  background: #1f1f1f;
+}
+html[data-theme="dark"] .mypage-status-edit input {
+  border: 1px solid #343434;
+}
+html[data-theme="dark"] .mypage-status-edit-cancel {
+  background: #161616 !important;
+  color: #cac8c3 !important;
+  border: 1px solid #3f3f3f !important;
+}
+html[data-theme="dark"] .mypage-stat-tile {
+  background: #161616;
+  border: 1px solid #343434;
+}
+html[data-theme="dark"] .mypage-stat-label {
+  color: #ada9a3;
+}
+html[data-theme="dark"] .mypage-stat-value {
+  color: #efedeb;
+}
+html[data-theme="dark"] .mypage-card {
+  background: #161616;
+  border: 1px solid #343434;
+}
+html[data-theme="dark"] .mypage-card-head h2 {
+  color: #efedeb;
+}
+html[data-theme="dark"] .mypage-card-link {
+  color: #9e988d;
+}
+html[data-theme="dark"] .mypage-wordbook-card {
+  border: 1px solid #343434;
+  background: #161616;
+}
+html[data-theme="dark"] .mypage-wordbook-card:hover {
+  border-color: #535048;
+}
+html[data-theme="dark"] .mypage-wordbook-name {
+  color: #efedeb;
+}
+html[data-theme="dark"] .mypage-wordbook-count {
+  color: #ada9a3;
+}
+html[data-theme="dark"] .mypage-wordbook-card--new {
+  color: #ada9a3;
+}
+html[data-theme="dark"] .mypage-wordbook-card--new:hover {
+  background: #1f1f1f;
+  border-color: #535048;
+}
+html[data-theme="dark"] .mypage-board-banner {
+  background: #161616;
+  border: 1px solid #343434;
+}
+html[data-theme="dark"] .mypage-board-banner:hover {
+  border-color: #535048;
+}
+html[data-theme="dark"] .mypage-board-banner-icon {
+  background: #150b2a;
+}
+html[data-theme="dark"] .mypage-board-banner-title {
+  color: #efedeb;
+}
+html[data-theme="dark"] .mypage-board-banner-sub {
+  color: #ada9a3;
+}
+html[data-theme="dark"] .mypage-board-banner-arrow {
+  background: #150b2a;
+  color: #a47df2;
+}
+html[data-theme="dark"] .mypage-list-row {
+  border-top: 1px solid #343434;
+  color: #efedeb;
+}
+html[data-theme="dark"] .mypage-list-row-sub {
+  color: #ada9a3;
+}
+html[data-theme="dark"] .mypage-list-row-stats {
+  color: #ada9a3;
+}
+html[data-theme="dark"] .mypage-side-head {
+  color: #efedeb;
+}
+html[data-theme="dark"] .mypage-side-sub {
+  color: #ada9a3;
+}
+html[data-theme="dark"] .mypage-side-title {
+  color: #efedeb;
+}
+html[data-theme="dark"] .mypage-side-add {
+  color: #9e988d;
+}
+html[data-theme="dark"] .mypage-streak-weekdays span {
+  color: #928b80;
+}
+html[data-theme="dark"] .mypage-streak-cell-date {
+  color: rgba(239, 237, 235, 0.45);
+}
+html[data-theme="dark"] .mypage-title-chip {
+  background: #150b2a;
+  color: #a47df2;
+}
+html[data-theme="dark"] .mypage-friend-avatar {
+  background: #1d1d1d;
+  color: #cac8c3;
+}
+
+/* pages/Signup.css */
+html[data-theme="dark"] .signup-page {
+  background: #161616;
+}
+html[data-theme="dark"] .signup-brand-circle {
+  background: rgba(22, 22, 22, 0.08);
+}
+html[data-theme="dark"] .signup-back-btn {
+  color: #b6b3ad;
+}
+html[data-theme="dark"] .signup-back-btn:hover {
+  color: #cac8c3;
+  background: #150b2a;
+}
+html[data-theme="dark"] .signup-title {
+  color: #efedeb;
+}
+html[data-theme="dark"] .signup-title-lg {
+  color: #efedeb;
+}
+html[data-theme="dark"] .signup-subtitle {
+  color: #9e988d;
+}
+html[data-theme="dark"] .signup-eyebrow {
+  color: #cac8c3;
+}
+html[data-theme="dark"] .signup-eyebrow-sub {
+  color: #9e988d;
+}
+html[data-theme="dark"] .signup-label {
+  color: #cac8c3;
+}
+html[data-theme="dark"] .signup-optional {
+  color: #8f8475;
+}
+html[data-theme="dark"] .signup-field input,
+html[data-theme="dark"] .signup-code-row input {
+  border: 1px solid #4c4436;
+  background: #161616;
+  color: #efedeb;
+}
+html[data-theme="dark"] .signup-field input::placeholder {
+  color: #928b80;
+}
+html[data-theme="dark"] .signup-field input:disabled {
+  background: #1f1f1d;
+  color: #a1a19f;
+}
+html[data-theme="dark"] .signup-btn-outline {
+  border: 1px solid #4c4436;
+  background: #161616;
+  color: #cac8c3;
+}
+html[data-theme="dark"] .signup-btn-light-accent {
+  border: 1px solid #451eab;
+  background: #150b2a;
+  color: #a47df2;
+}
+html[data-theme="dark"] .signup-error-text {
+  color: #e68e89;
+}
+html[data-theme="dark"] .signup-success-text {
+  color: #95dab1;
+}
+html[data-theme="dark"] .signup-hint-text {
+  color: #9e988d;
+}
+html[data-theme="dark"] .signup-confirm-status--muted {
+  color: #9e988d;
+}
+html[data-theme="dark"] .signup-confirm-status--error {
+  color: #e68e89;
+}
+html[data-theme="dark"] .signup-confirm-status--ok {
+  color: #95dab1;
+}
+html[data-theme="dark"] .signup-muted-row {
+  color: #9e988d;
+}
+html[data-theme="dark"] .signup-link {
+  color: #a47df2;
+}
+html[data-theme="dark"] .signup-email-locked {
+  border: 1px solid #3d3d3a;
+  background: #1f1f1d;
+}
+html[data-theme="dark"] .signup-email-locked span {
+  color: #b3b3b2;
+}
+html[data-theme="dark"] .signup-lang-pill {
+  border: 1px solid #4c4436;
+  background: #161616;
+  color: #cac8c3;
+}
+html[data-theme="dark"] .signup-banner-error {
+  color: #dda692;
+  background: #301f0f;
+}
+html[data-theme="dark"] .signup-done-icon {
+  background: #150b2a;
+}
+html[data-theme="dark"] .signup-done-title {
+  color: #efedeb;
+}
+html[data-theme="dark"] .signup-done-sub {
+  color: #9e988d;
+}
+
+/* pages/SongEdit.css */
+html[data-theme="dark"] .song-edit-page {
+  background: #161616;
+}
+html[data-theme="dark"] .song-edit-status {
+  color: #9e988d;
+}
+html[data-theme="dark"] .song-edit-status--error {
+  color: #dda692;
+}
+html[data-theme="dark"] .song-edit-title {
+  color: #f3f2f1;
+}
+html[data-theme="dark"] .song-edit-artist {
+  color: #9e9e9e;
+}
+html[data-theme="dark"] .song-edit-hint {
+  color: #9e988d;
+}
+html[data-theme="dark"] .song-edit-row {
+  border: 1px solid #343434;
+  background: #161616;
+}
+html[data-theme="dark"] .song-edit-row-order {
+  color: #8f8675;
+}
+html[data-theme="dark"] .song-edit-field-label {
+  color: #999386;
+}
+html[data-theme="dark"] .song-edit-input {
+  border: 1px solid #343434;
+  color: #efedeb;
+  background: #1d1a15;
+}
+html[data-theme="dark"] .song-edit-input:focus {
+  background: #161616;
+}
+html[data-theme="dark"] .song-edit-save-row {
+  background: linear-gradient(to top, #161616 60%, rgba(22, 22, 22, 0));
+}
+html[data-theme="dark"] .song-edit-save-error {
+  color: #dda692;
+}
+html[data-theme="dark"] .song-edit-save-success {
+  color: #95dab0;
+}
+html[data-theme="dark"] .song-edit-save-btn:disabled {
+  background: #1f1930;
+}
+
+/* pages/SongLearn.css */
+html[data-theme="dark"] .song-learn-page {
+  background: #161616;
+}
+html[data-theme="dark"] .song-learn-status {
+  color: #9e988d;
+}
+html[data-theme="dark"] .song-learn-status--error {
+  color: #dda692;
+}
+html[data-theme="dark"] .song-learn-player-bar {
+  background: #161616;
+  border: 1px solid #343434;
+}
+html[data-theme="dark"] .song-learn-player-time {
+  color: #ada9a3;
+}
+html[data-theme="dark"] .song-learn-autosync-btn {
+  background: #201e1a;
+  color: #cac8c3;
+}
+html[data-theme="dark"] .song-learn-autosync-btn:hover {
+  background: #1a0f2d;
+  color: #9e7ef1;
+}
+html[data-theme="dark"] .song-learn-autosync-btn--on {
+  background: #1b0b2d;
+  color: #9e7ef1;
+}
+html[data-theme="dark"] .song-learn-lang-badge--JA {
+  color: #e0978f;
+  background: #2b0e0e;
+}
+html[data-theme="dark"] .song-learn-lang-badge--KO {
+  color: #93afdd;
+  background: #0e1a2c;
+}
+html[data-theme="dark"] .song-learn-lang-badge--EN {
+  color: #c3c7d0;
+  background: #171a23;
+}
+html[data-theme="dark"] .song-learn-title {
+  color: #f3f2f1;
+}
+html[data-theme="dark"] .song-learn-artist {
+  color: #9e9e9e;
+}
+html[data-theme="dark"] .song-learn-section-title {
+  color: #efedeb;
+}
+html[data-theme="dark"] .song-learn-toggle-all {
+  background: #1b0b2d;
+  color: #ac9cd4;
+}
+html[data-theme="dark"] .song-learn-toggle-all:hover {
+  background: #1d0f32;
+}
+html[data-theme="dark"] .song-learn-grammar-card {
+  background: #161616;
+  border: 1px solid #343434;
+}
+html[data-theme="dark"] .song-learn-grammar-pattern {
+  color: #9e7ef1;
+}
+html[data-theme="dark"] .song-learn-grammar-explanation {
+  color: #cac8c3;
+}
+html[data-theme="dark"] .song-grammar-title {
+  color: #efedeb;
+}
+html[data-theme="dark"] .song-grammar-artist {
+  color: #9e988d;
+}
+html[data-theme="dark"] .song-grammar-example {
+  background: #1a1a1a;
+}
+html[data-theme="dark"] .song-grammar-example-original {
+  color: #dfdcd9;
+}
+html[data-theme="dark"] .song-grammar-example-translation {
+  color: #ada9a3;
+}
+html[data-theme="dark"] .song-learn-line:hover {
+  background: #19191b;
+}
+html[data-theme="dark"] .song-learn-line--highlight {
+  background: #1b0b2d;
+}
+html[data-theme="dark"] .song-learn-line-reading {
+  color: #9e988d;
+}
+html[data-theme="dark"] .song-learn-line-original {
+  color: #efedeb;
+}
+html[data-theme="dark"] .song-learn-line-translation {
+  color: #ada9a3;
+}
+html[data-theme="dark"] .song-learn-line-original rt {
+  color: #dda692;
+}
+html[data-theme="dark"] .song-learn-word-hint {
+  color: #9e988d;
+}
+html[data-theme="dark"] .song-learn-focus-nav-btn {
+  border: 1px solid #343434;
+  background: #161616;
+  color: #efedeb;
+}
+html[data-theme="dark"] .song-learn-focus-nav-btn:hover:not(:disabled) {
+  color: #9e7ef1;
+}
+html[data-theme="dark"] .song-learn-focus-count {
+  color: #ada9a3;
+}
+html[data-theme="dark"] .song-learn-focus-card {
+  background: #161616;
+  border: 1px solid #343434;
+}
+html[data-theme="dark"] .song-learn-focus-reading {
+  color: #9e988d;
+}
+html[data-theme="dark"] .song-learn-focus-original {
+  color: #efedeb;
+}
+html[data-theme="dark"] .song-learn-focus-original rt {
+  color: #dda692;
+}
+html[data-theme="dark"] .song-learn-focus-translation {
+  color: #cac8c3;
+}
+html[data-theme="dark"] .song-learn-focus-words {
+  background: #161616;
+  border: 1px solid #343434;
+}
+html[data-theme="dark"] .song-learn-focus-words-title {
+  color: #ada9a3;
+}
+html[data-theme="dark"] .song-learn-grammar-cta {
+  background: #150b2a;
+  color: #9e7ef1;
+}
+html[data-theme="dark"] .song-learn-grammar-cta:hover {
+  background: #1d0f32;
+}
+html[data-theme="dark"] .song-learn-word-row {
+  border-bottom: 1px dashed #343434;
+}
+html[data-theme="dark"] .song-learn-word-row-surface {
+  color: #efedeb;
+}
+html[data-theme="dark"] .song-learn-word-row-reading {
+  color: #dda692;
+}
+html[data-theme="dark"] .song-learn-word-row-meaning {
+  color: #cac8c3;
+}
+html[data-theme="dark"] .song-learn-word-row-add {
+  border: 1px solid #2f253f;
+  background: #161616;
+  color: #a47df2;
+}
+html[data-theme="dark"] .song-learn-word-row-add:hover:not(:disabled) {
+  background: #150a29;
+  border-color: #5929aa;
+}
+html[data-theme="dark"] .song-learn-word-row-add--done {
+  background: #161616;
+  border-color: #304535;
+  color: #97d8ac;
+}
+html[data-theme="dark"] .word-picker-modal {
+  background: #161616;
+}
+html[data-theme="dark"] .word-picker-header {
+  border-bottom: 1px solid #3a362d;
+}
+html[data-theme="dark"] .word-picker-title {
+  color: #cac8c3;
+}
+html[data-theme="dark"] .word-picker-title strong {
+  color: #efedeb;
+}
+html[data-theme="dark"] .word-picker-close {
+  background: #201e1a;
+  color: #ada9a3;
+}
+html[data-theme="dark"] .word-picker-close:hover {
+  background: #282520;
+}
+html[data-theme="dark"] .word-picker-item:hover:not(:disabled) {
+  background: #252116;
+}
+html[data-theme="dark"] .word-picker-item-name {
+  color: #efedeb;
+}
+html[data-theme="dark"] .word-picker-item-count {
+  color: #9e988d;
+}
+html[data-theme="dark"] .word-picker-item-already {
+  color: #97d8ac;
+  background: #162519;
+}
+html[data-theme="dark"] .word-picker-create-open {
+  border: 1px dashed #451eab;
+  background: #140a27;
+  color: #a47df2;
+}
+html[data-theme="dark"] .word-picker-create-open:hover {
+  background: #150b2a;
+}
+html[data-theme="dark"] .word-picker-create-input {
+  border: 1px solid #451eab;
+  color: #efedeb;
+}
+html[data-theme="dark"] .word-picker-create-confirm:disabled {
+  background: #1f1930;
+}
+
+/* pages/SongSync.css */
+html[data-theme="dark"] .song-sync-page {
+  background: #161616;
+}
+html[data-theme="dark"] .song-sync-status {
+  color: #9e988d;
+}
+html[data-theme="dark"] .song-sync-status--error {
+  color: #dda692;
+}
+html[data-theme="dark"] .song-sync-progress {
+  color: #9e7ef1;
+}
+html[data-theme="dark"] .song-sync-ctrl-btn {
+  border: 1px solid #343434;
+  background: #161616;
+  color: #cac8c3;
+}
+html[data-theme="dark"] .song-sync-ctrl-btn:hover:not(:disabled) {
+  color: #9e7ef1;
+}
+html[data-theme="dark"] .song-sync-icon-btn {
+  border: 1px solid #343434;
+  background: #161616;
+  color: #cac8c3;
+}
+html[data-theme="dark"] .song-sync-icon-btn:hover:not(:disabled) {
+  color: #9e7ef1;
+}
+html[data-theme="dark"] .song-sync-current {
+  background: #161616;
+  border: 1px solid #343434;
+}
+html[data-theme="dark"] .song-sync-current-label {
+  color: #9e988d;
+}
+html[data-theme="dark"] .song-sync-current-original {
+  color: #efedeb;
+}
+html[data-theme="dark"] .song-sync-current-translation {
+  color: #ada9a3;
+}
+html[data-theme="dark"] .song-sync-current-done {
+  color: #cac8c3;
+}
+html[data-theme="dark"] .song-sync-context {
+  background: #161616;
+  border: 1px solid #343434;
+}
+html[data-theme="dark"] .song-sync-context-line--current {
+  background: #1b0b2d;
+}
+html[data-theme="dark"] .song-sync-context-reading {
+  color: #9e988d;
+}
+html[data-theme="dark"] .song-sync-context-original {
+  color: #cac8c3;
+}
+html[data-theme="dark"] .song-sync-context-line--current .song-sync-context-original {
+  color: #efedeb;
+}
+html[data-theme="dark"] .song-sync-context-translation {
+  color: #ada9a3;
+}
+html[data-theme="dark"] .song-sync-context-original rt {
+  color: #dda692;
+}
+html[data-theme="dark"] .song-sync-row-text rt {
+  color: #dda692;
+}
+html[data-theme="dark"] .song-sync-tap-btn:disabled {
+  background: #23133e;
+}
+html[data-theme="dark"] .song-sync-list {
+  border: 1px solid #343434;
+}
+html[data-theme="dark"] .song-sync-row {
+  border-bottom: 1px solid #2e2e30;
+}
+html[data-theme="dark"] .song-sync-row:hover:not(.song-sync-row--next) {
+  background: #19191b;
+}
+html[data-theme="dark"] .song-sync-row--next {
+  background: #1b0b2d;
+}
+html[data-theme="dark"] .song-sync-row-time {
+  color: #cac8c3;
+}
+html[data-theme="dark"] .song-sync-row--done .song-sync-row-time {
+  color: #9e7ef1;
+}
+html[data-theme="dark"] .song-sync-row-time-old {
+  color: #828282;
+}
+html[data-theme="dark"] .song-sync-row-text {
+  color: #efedeb;
+}
+html[data-theme="dark"] .song-sync-row-reading {
+  color: #9e988d;
+}
+html[data-theme="dark"] .song-sync-save-error {
+  color: #dda692;
+}
+html[data-theme="dark"] .song-sync-save-success {
+  color: #97d8b5;
+}
+
+/* pages/StudySession.css */
+html[data-theme="dark"] .study-modal {
+  background: #161616;
+}
+html[data-theme="dark"] .study-modal-title {
+  color: #efedeb;
+}
+html[data-theme="dark"] .study-modal-close {
+  background: #282216;
+  color: #cac8c3;
+}
+html[data-theme="dark"] .study-modal-close:hover {
+  background: #221828;
+  color: #9e7ef1;
+}
+html[data-theme="dark"] .study-menu-title {
+  color: #efedeb;
+}
+html[data-theme="dark"] .study-menu-card {
+  border: 1px solid #343434;
+  background: #161616;
+}
+html[data-theme="dark"] .study-menu-card:hover {
+  border-color: #451eab;
+}
+html[data-theme="dark"] .study-menu-card-title {
+  color: #efedeb;
+}
+html[data-theme="dark"] .study-menu-card-desc {
+  color: #ada9a3;
+}
+html[data-theme="dark"] .study-game-title {
+  color: #efedeb;
+}
+html[data-theme="dark"] .study-game-progress {
+  color: #9e988d;
+}
+html[data-theme="dark"] .study-game-back-btn {
+  border: 1px solid #343434;
+  background: #161616;
+  color: #cac8c3;
+}
+html[data-theme="dark"] .study-game-back-btn:hover {
+  border-color: #451eab;
+}
+html[data-theme="dark"] .study-quiz-word {
+  color: #efedeb;
+}
+html[data-theme="dark"] .study-quiz-reading {
+  color: #dda692;
+}
+html[data-theme="dark"] .study-choice {
+  border: 1.5px solid #343434;
+  background: #161616;
+  color: #efedeb;
+}
+html[data-theme="dark"] .study-choice:hover:not(:disabled) {
+  border-color: #3f3f3f;
+  background: #1d1d1d;
+}
+html[data-theme="dark"] .study-choice--correct {
+  background: #162519;
+  color: #97d8ac;
+}
+html[data-theme="dark"] .study-choice--wrong {
+  background: #2d1711;
+  color: #dda692;
+}
+html[data-theme="dark"] .study-hint-btn {
+  border: 1px solid #343434;
+  background: #161616;
+  color: #ada9a3;
+}
+html[data-theme="dark"] .study-hint-btn:hover {
+  border-color: #451eab;
+  color: #9e7ef1;
+}
+html[data-theme="dark"] .study-fill-sentence {
+  background: #1d1b16;
+  color: #efedeb;
+}
+html[data-theme="dark"] .study-fill-blank {
+  color: #aa7bf4;
+}
+html[data-theme="dark"] .study-fill-blank--revealed {
+  color: #9e7ef1;
+}
+html[data-theme="dark"] .study-fill-explain {
+  background: #1d1b16;
+}
+html[data-theme="dark"] .study-fill-explain-line {
+  color: #c0bdb8;
+}
+html[data-theme="dark"] .study-fill-explain-word {
+  border-top: 1px solid #343434;
+}
+html[data-theme="dark"] .study-fill-explain-word--target .study-fill-explain-word-lemma {
+  color: #9e7ef1;
+}
+html[data-theme="dark"] .study-fill-explain-word-lemma {
+  color: #efedeb;
+}
+html[data-theme="dark"] .study-fill-explain-word-meaning {
+  color: #ac9cd4;
+}
+html[data-theme="dark"] .study-reorder-hint {
+  color: #ada9a3;
+}
+html[data-theme="dark"] .study-reorder-translation {
+  color: #efedeb;
+}
+html[data-theme="dark"] .study-reorder-assembled {
+  border: 1.5px dashed #451eab;
+  background: #140a27;
+}
+html[data-theme="dark"] .study-reorder-assembled--wrong {
+  background: #2d1711;
+}
+html[data-theme="dark"] .study-reorder-assembled--correct {
+  background: #162519;
+}
+html[data-theme="dark"] .study-reorder-result--correct {
+  color: #97d8ac;
+}
+html[data-theme="dark"] .study-reorder-result--wrong {
+  color: #dda692;
+}
+html[data-theme="dark"] .study-tile {
+  border: 1.5px solid #343434;
+  background: #161616;
+  color: #efedeb;
+}
+html[data-theme="dark"] .study-tile:hover {
+  border-color: #3f3f3f;
+}
+html[data-theme="dark"] .study-tile--picked {
+  background: #150b2a;
+  color: #9e7ef1;
+}
+html[data-theme="dark"] .study-reorder-ghost {
+  background: #150b2a;
+  color: #9e7ef1;
+}
+html[data-theme="dark"] .study-match-card {
+  border: 1.5px solid #343434;
+  background: #161616;
+  color: #efedeb;
+}
+html[data-theme="dark"] .study-match-card:hover:not(:disabled) {
+  border-color: #3f3f3f;
+}
+html[data-theme="dark"] .study-match-card--selected {
+  background: #150b2a;
+}
+html[data-theme="dark"] .study-match-card--matched {
+  border-color: #304535;
+  background: #162519;
+  color: #97d8ac;
+}
+html[data-theme="dark"] .study-match-card--wrong {
+  background: #2d1711;
+}
+
+/* pages/TitlesPage.css */
+html[data-theme="dark"] .titles-page-back {
+  background: #1d1d1d;
+}
+html[data-theme="dark"] .titles-page-title {
+  color: #efedeb;
+}
+html[data-theme="dark"] .titles-hero-icon {
+  background: rgba(22, 22, 22, 0.18);
+}
+html[data-theme="dark"] .titles-hero-edit-btn {
+  border: 1px solid rgba(38, 38, 38, 0.5);
+  background: rgba(22, 22, 22, 0.12);
+}
+html[data-theme="dark"] .titles-hero-edit-btn:hover {
+  background: rgba(22, 22, 22, 0.22);
+}
+html[data-theme="dark"] .titles-page-hint {
+  color: #9e988d;
+}
+html[data-theme="dark"] .titles-page-category-label {
+  color: #efedeb;
+}
+html[data-theme="dark"] .titles-page-category-fraction {
+  color: #9e988d;
+  background: #1a1a1a;
+}
+html[data-theme="dark"] .titles-card--achieved {
+  background: color-mix(in srgb, var(--titles-card-accent, #7636f6) 10%, #161616);
+}
+html[data-theme="dark"] .titles-card--achieved .titles-card-name {
+  color: #efedeb;
+}
+html[data-theme="dark"] .titles-card--achieved.is-equipped {
+  background: color-mix(in srgb, var(--titles-card-accent, #7636f6) 22%, #161616);
+}
+html[data-theme="dark"] .titles-card-equip-hint {
+  color: #9e988d;
+}
+html[data-theme="dark"] .titles-card--achieved:not(:disabled):hover .titles-card-equip-hint {
+  color: var(--titles-card-accent, #a47df2);
+}
+html[data-theme="dark"] .titles-card--locked {
+  background: #1f1d18;
+}
+html[data-theme="dark"] .titles-card--locked .titles-card-name {
+  color: #ada9a3;
+}
+html[data-theme="dark"] .titles-card-status {
+  color: #928b80;
+}
+html[data-theme="dark"] .titles-equip-modal {
+  background: #161616;
+}
+html[data-theme="dark"] .titles-equip-modal-title {
+  color: #efedeb;
+}
+html[data-theme="dark"] .titles-equip-modal-close {
+  background: #1d1d1d;
+  color: #cac8c3;
+}
+html[data-theme="dark"] .titles-equip-modal-group-label {
+  color: #efedeb;
+}
+html[data-theme="dark"] .titles-equip-modal-row {
+  background: #1a1a1a;
+  color: #efedeb;
+}
+html[data-theme="dark"] .titles-equip-modal-row.is-equipped {
+  background: #150b2a;
+  color: #a47df2;
+}
+html[data-theme="dark"] .titles-equip-modal-current {
+  color: #a47df2;
+  background: #161616;
+}
+
+/* pages/Wordbook.css */
+html[data-theme="dark"] .wordbook-page {
+  background: #161616;
+}
+html[data-theme="dark"] .wordbook-sidebar {
+  border-right: 1px solid #3a372f;
+}
+html[data-theme="dark"] .wordbook-sidebar-title {
+  color: #9e988d;
+}
+html[data-theme="dark"] .wordbook-sidebar-add-btn {
+  background: #150b2a;
+  color: #a47df2;
+}
+html[data-theme="dark"] .wordbook-sidebar-add-btn:hover {
+  background: #1d0f32;
+}
+html[data-theme="dark"] .wordbook-add-menu {
+  background: #161616;
+  border: 1px solid #343434;
+}
+html[data-theme="dark"] .wordbook-add-menu button {
+  color: #efedeb;
+}
+html[data-theme="dark"] .wordbook-add-menu button:hover {
+  background: #252116;
+}
+html[data-theme="dark"] .wordbook-sidebar-create-input {
+  border: 1px solid #451eab;
+  color: #efedeb;
+  background: #161616;
+}
+html[data-theme="dark"] .wordbook-sidebar-create-cancel {
+  background: #201e1a;
+  color: #ada9a3;
+}
+html[data-theme="dark"] .wordbook-sidebar-create-folder-select {
+  border: 1px solid #343434;
+  color: #cac8c3;
+  background: #161616;
+}
+html[data-theme="dark"] .wordbook-sidebar-status {
+  color: #9e988d;
+}
+html[data-theme="dark"] .wordbook-sidebar-status--error {
+  color: #dda692;
+}
+html[data-theme="dark"] .wordbook-sidebar-browse-btn {
+  border: 1px solid #343434;
+  background: #161616;
+  color: #cac8c3;
+}
+html[data-theme="dark"] .wordbook-sidebar-browse-btn:hover {
+  background: #252116;
+}
+html[data-theme="dark"] .wordbook-sidebar-item {
+  color: #cac8c3;
+}
+html[data-theme="dark"] .wordbook-sidebar-item:hover {
+  background: #1d1d1d;
+}
+html[data-theme="dark"] .wordbook-sidebar-item--active {
+  background: #150b2a;
+  color: #9e7ef1;
+}
+html[data-theme="dark"] .wordbook-sidebar-item--active:hover {
+  background: #150b2a;
+}
+html[data-theme="dark"] .wordbook-sidebar-item-chevron {
+  color: #877e6f;
+}
+html[data-theme="dark"] .wordbook-sidebar-item-chevron--open {
+  color: #aa7bf4;
+}
+html[data-theme="dark"] .wordbook-sidebar-item-icon--star {
+  color: #f2c57d;
+}
+html[data-theme="dark"] .wordbook-sidebar-item-count {
+  color: #9e988d;
+}
+html[data-theme="dark"] .wordbook-sidebar-item--active .wordbook-sidebar-item-count {
+  color: #aa7bf4;
+}
+html[data-theme="dark"] .wordbook-sidebar-rename-input {
+  color: #efedeb;
+  background: #161616;
+}
+html[data-theme="dark"] .wordbook-sidebar-item-delete {
+  color: #dda692;
+}
+html[data-theme="dark"] .wordbook-sidebar-item-delete:hover {
+  background: #2d1711;
+}
+html[data-theme="dark"] .wordbook-sidebar-item-menu-btn {
+  color: #ada9a3;
+}
+html[data-theme="dark"] .wordbook-sidebar-item-menu-btn:hover {
+  background: #2d2a22;
+}
+html[data-theme="dark"] .wordbook-sidebar-item-menu-panel {
+  background: #161616;
+  border: 1px solid #343434;
+}
+html[data-theme="dark"] .wordbook-sidebar-item-menu-panel button {
+  color: #efedeb;
+}
+html[data-theme="dark"] .wordbook-sidebar-item-menu-panel button:hover {
+  background: #1f1f1f;
+}
+html[data-theme="dark"] .wordbook-sidebar-item-menu-panel .wordbook-sidebar-item-menu-option--danger {
+  color: #dda692;
+}
+html[data-theme="dark"] .wordbook-sidebar-item-menu-panel .wordbook-sidebar-item-menu-option--danger:hover {
+  background: #2d1711;
+}
+html[data-theme="dark"] .wordbook-sidebar-folder-header {
+  color: #cac8c3;
+}
+html[data-theme="dark"] .wordbook-sidebar-folder-header:hover {
+  background: #1d1d1d;
+}
+html[data-theme="dark"] .wordbook-sidebar-folder-items {
+  border-left: 1px solid #3a372f;
+}
+html[data-theme="dark"] .wordbook-sidebar-folder-empty {
+  color: #8f8675;
+}
+html[data-theme="dark"] .wordbook-main-status {
+  color: #9e988d;
+}
+html[data-theme="dark"] .wordbook-main-status--error {
+  color: #dda692;
+}
+html[data-theme="dark"] .wordbook-main-title {
+  color: #efedeb;
+}
+html[data-theme="dark"] .wordbook-card-star {
+  color: #f2c57d;
+}
+html[data-theme="dark"] .wordbook-main-title-edit-btn {
+  color: #8f8675;
+}
+html[data-theme="dark"] .wordbook-main-title-edit-btn:hover {
+  background: #150b2a;
+  color: #a47df2;
+}
+html[data-theme="dark"] .wordbook-main-title-input {
+  color: #efedeb;
+  background: #161616;
+}
+html[data-theme="dark"] .wordbook-main-back-btn {
+  border: 1px solid #343434;
+  background: #161616;
+  color: #cac8c3;
+}
+html[data-theme="dark"] .wordbook-main-back-btn:hover {
+  border-color: #451eab;
+}
+html[data-theme="dark"] .wordbook-main-back-btn:disabled:hover {
+  border-color: #343434;
+}
+html[data-theme="dark"] .wordbook-select-toggle-btn {
+  border: 1px solid #343434;
+  background: #161616;
+  color: #cac8c3;
+}
+html[data-theme="dark"] .wordbook-select-toggle-btn:hover {
+  border-color: #451eab;
+}
+html[data-theme="dark"] .wordbook-select-toggle-btn--active {
+  background: #150b2a;
+  color: #9e7ef1;
+}
+html[data-theme="dark"] .wordbook-detail-row {
+  border: 1px solid #343434;
+  background: #161616;
+}
+html[data-theme="dark"] .wordbook-detail-star {
+  color: #7f7666;
+}
+html[data-theme="dark"] .wordbook-detail-star--on {
+  color: #f2c57d;
+}
+html[data-theme="dark"] .wordbook-detail-row--selectable:hover {
+  border-color: #451eab;
+  background: #140a27;
+}
+html[data-theme="dark"] .wordbook-detail-row-word {
+  color: #efedeb;
+}
+html[data-theme="dark"] .wordbook-detail-row-reading {
+  color: #dda692;
+}
+html[data-theme="dark"] .wordbook-detail-row-meaning {
+  color: #cac8c3;
+}
+html[data-theme="dark"] .wordbook-detail-badge {
+  color: #ada9a3;
+  background: #201e1a;
+}
+html[data-theme="dark"] .wordbook-detail-badge--tier1 {
+  color: #91b3de;
+  background: #111e2d;
+}
+html[data-theme="dark"] .wordbook-detail-badge--tier2 {
+  color: #86e9dc;
+  background: #192e2a;
+}
+html[data-theme="dark"] .wordbook-detail-badge--tier3 {
+  color: #97d8ac;
+  background: #182b1c;
+}
+html[data-theme="dark"] .wordbook-detail-badge--tier4 {
+  color: #e6bd89;
+  background: #362b13;
+}
+html[data-theme="dark"] .wordbook-detail-badge--tier5 {
+  color: #f0ce7f;
+  background: #3d3416;
+}
+html[data-theme="dark"] .wordbook-detail-remove {
+  color: #a29488;
+}
+html[data-theme="dark"] .wordbook-detail-remove:hover {
+  background: #2d1711;
+  color: #dda692;
+}
+html[data-theme="dark"] .wordbook-detail-edit {
+  color: #a29488;
+}
+html[data-theme="dark"] .wordbook-detail-edit:hover {
+  background: #150b2a;
+  color: #9e7ef1;
+}
+html[data-theme="dark"] .wordbook-select-bar-actions {
+  background: #161616;
+  border: 1px solid #343434;
+}
+html[data-theme="dark"] .wordbook-select-bar-count {
+  color: #ada9a3;
+}
+html[data-theme="dark"] .wordbook-select-bar-btn--move {
+  background: #1d1d1d;
+  color: #cbcbcb;
+}
+html[data-theme="dark"] .wordbook-select-bar-btn--move:hover:not(:disabled) {
+  background: #232323;
+}
+html[data-theme="dark"] .wordbook-select-bar-btn--delete {
+  background: #2d1711;
+  color: #dda692;
+}
+html[data-theme="dark"] .wordbook-select-bar-btn--delete:hover:not(:disabled) {
+  background: #361e17;
+}
+html[data-theme="dark"] .wordbook-modal {
+  background: #161616;
+}
+html[data-theme="dark"] .wordbook-modal-title {
+  color: #efedeb;
+}
+html[data-theme="dark"] .wordbook-modal-sub {
+  color: #9e988d;
+}
+html[data-theme="dark"] .wordbook-modal-option {
+  border: 1px solid #343434;
+  background: #161616;
+  color: #efedeb;
+}
+html[data-theme="dark"] .wordbook-modal-option:hover:not(:disabled) {
+  border-color: #451eab;
+  background: #140a27;
+}
+html[data-theme="dark"] .wordbook-modal-empty {
+  color: #9e988d;
+}
+html[data-theme="dark"] .wordbook-modal-close-btn {
+  border: 1px solid #343434;
+  background: #161616;
+  color: #cac8c3;
+}
+html[data-theme="dark"] .wordbook-modal-close-btn:hover {
+  border-color: #451eab;
+}
+html[data-theme="dark"] .wordbook-create-modal-input {
+  border: 1px solid #451eab;
+  color: #efedeb;
+  background: #161616;
+}
+html[data-theme="dark"] .wordbook-folder-select-trigger {
+  border: 1px solid #343434;
+  color: #efedeb;
+  background: #161616;
+}
+html[data-theme="dark"] .wordbook-folder-select-trigger:hover {
+  border-color: #451eab;
+}
+html[data-theme="dark"] .wordbook-folder-select-chevron {
+  color: #9e988d;
+}
+html[data-theme="dark"] .wordbook-folder-select-panel {
+  background: #161616;
+  border: 1px solid #343434;
+}
+html[data-theme="dark"] .wordbook-folder-select-option {
+  color: #efedeb;
+}
+html[data-theme="dark"] .wordbook-folder-select-option:hover {
+  background: #1d1d1d;
+}
+html[data-theme="dark"] .wordbook-folder-select-option--active {
+  background: #150b2a;
+  color: #9e7ef1;
+}
+html[data-theme="dark"] .wordbook-folder-select-option--active:hover {
+  background: #150b2a;
+}
+html[data-theme="dark"] .wordbook-folder-select-empty {
+  color: #8f8675;
+}
+html[data-theme="dark"] .wordbook-create-modal-error {
+  color: #dda692;
+}
+html[data-theme="dark"] .wordbook-study-progress {
+  color: #9e988d;
+}
+html[data-theme="dark"] .wordbook-study-card {
+  background: #161616;
+  border: 1px solid #343434;
+}
+html[data-theme="dark"] .wordbook-study-card-word {
+  color: #efedeb;
+}
+html[data-theme="dark"] .wordbook-study-card-reading {
+  color: #dda692;
+}
+html[data-theme="dark"] .wordbook-study-card-hint {
+  color: #8f8675;
+}
+html[data-theme="dark"] .wordbook-study-card-meaning {
+  color: #ac9cd4;
+}
+html[data-theme="dark"] .wordbook-study-btn--no {
+  background: #201e1a;
+  color: #ada9a3;
+}
+html[data-theme="dark"] .wordbook-study-done-text {
+  color: #efedeb;
+}
+@media (max-width: 900px) {
+html[data-theme="dark"] .wordbook-sidebar {
+  border-bottom: 1px solid #3a372f;
+}
+}
+html[data-theme="dark"] .wordbook-add-word-btn {
+  border: 1px solid #451eab;
+  background: #161616;
+  color: #9e7ef1;
+}
+html[data-theme="dark"] .wordbook-add-word-btn:hover {
+  background: #150b2a;
+}
+html[data-theme="dark"] .wordbook-add-word-label {
+  color: #bebab6;
+}
+html[data-theme="dark"] .wordbook-add-word-looking {
+  color: #a39ad5;
+}
+html[data-theme="dark"] .wordbook-add-word-hint {
+  color: #e5c28b;
+}
+
+/* pages/WordbookDetail.css */
+html[data-theme="dark"] .wordbook-detail-page {
+  background: #161616;
+}
+html[data-theme="dark"] .wordbook-detail-status {
+  color: #9e988d;
+}
+html[data-theme="dark"] .wordbook-detail-status--error {
+  color: #dda692;
+}
+html[data-theme="dark"] .wordbook-detail-count {
+  color: #9e988d;
+}
+html[data-theme="dark"] .wordbook-detail-row {
+  border: 1px solid #343434;
+  background: #161616;
+}
+html[data-theme="dark"] .wordbook-detail-star {
+  color: #7f7666;
+}
+html[data-theme="dark"] .wordbook-detail-star--on {
+  color: #f2c57d;
+}
+html[data-theme="dark"] .wordbook-detail-row-word {
+  color: #efedeb;
+}
+html[data-theme="dark"] .wordbook-detail-row-reading {
+  color: #dda692;
+}
+html[data-theme="dark"] .wordbook-detail-row-lang--JA {
+  color: #e0978f;
+  background: #2b0e0e;
+}
+html[data-theme="dark"] .wordbook-detail-row-lang--KO {
+  color: #93afdd;
+  background: #0e1a2c;
+}
+html[data-theme="dark"] .wordbook-detail-row-lang--EN {
+  color: #c3c7d0;
+  background: #171a23;
+}
+html[data-theme="dark"] .wordbook-detail-row-meaning {
+  color: #cac8c3;
+}
+html[data-theme="dark"] .wordbook-detail-badge {
+  color: #ada9a3;
+  background: #201e1a;
+}
+html[data-theme="dark"] .wordbook-detail-badge--tier1 {
+  color: #91b3de;
+  background: #111e2d;
+}
+html[data-theme="dark"] .wordbook-detail-badge--tier2 {
+  color: #86e9dc;
+  background: #192e2a;
+}
+html[data-theme="dark"] .wordbook-detail-badge--tier3 {
+  color: #97d8ac;
+  background: #182b1c;
+}
+html[data-theme="dark"] .wordbook-detail-badge--tier4 {
+  color: #e6bd89;
+  background: #362b13;
+}
+html[data-theme="dark"] .wordbook-detail-badge--tier5 {
+  color: #f0ce7f;
+  background: #3d3416;
+}
+html[data-theme="dark"] .wordbook-detail-remove {
+  color: #dda692;
+}
+html[data-theme="dark"] .wordbook-detail-remove:hover {
+  background: #2d1711;
+}
+html[data-theme="dark"] .wordbook-study-progress {
+  color: #9e988d;
+}
+html[data-theme="dark"] .wordbook-study-card {
+  background: #161616;
+  border: 1px solid #343434;
+}
+html[data-theme="dark"] .wordbook-study-card-word {
+  color: #efedeb;
+}
+html[data-theme="dark"] .wordbook-study-card-reading {
+  color: #dda692;
+}
+html[data-theme="dark"] .wordbook-study-card-hint {
+  color: #8f8675;
+}
+html[data-theme="dark"] .wordbook-study-card-meaning {
+  color: #ac9cd4;
+}
+html[data-theme="dark"] .wordbook-study-btn--no {
+  background: #201e1a;
+  color: #ada9a3;
+}
+html[data-theme="dark"] .wordbook-study-done-text {
+  color: #efedeb;
+}

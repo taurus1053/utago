@@ -34,6 +34,15 @@ export default function NotificationBell() {
   const navigate = useNavigate()
   const { t, i18n } = useTranslation('common')
   const lang = i18n.resolvedLanguage || 'ko'
+
+  // 서버가 만들어주는 message는 한국어 고정이라, 알림 종류별 문구는 현재 표시 언어로 직접
+  // 조립한다(닉네임/글 제목은 서버가 내려준 값 그대로). 운영진 공지·신고 처리 결과처럼 사람이
+  // 쓴 customMessage 알림, 그리고 모르는 종류는 서버 message를 그대로 보여준다.
+  function notificationText(n) {
+    const key = `notifications.msg.${n.type}`
+    if (!i18n.exists(key, { ns: 'common' }) || !n.actorNickname) return n.message
+    return t(key, { nickname: n.actorNickname, post: n.postTitle || '' })
+  }
   const [open, setOpen] = useState(false)
   const [unreadCount, setUnreadCount] = useState(0)
   const [items, setItems] = useState([])
@@ -140,7 +149,7 @@ export default function NotificationBell() {
                     {n.actorAvatarInitial}
                   </div>
                   <div className="notif-item-body">
-                    <div className="notif-item-message">{n.message}</div>
+                    <div className="notif-item-message">{notificationText(n)}</div>
                     <div className="notif-item-time">{formatRelativeTime(n.createdAt, lang, t('notifications.justNow'))}</div>
                   </div>
                   {!n.read && <span className="notif-item-dot" />}

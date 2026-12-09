@@ -14,6 +14,14 @@
       href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script>
+      // 첫 화면 깜빡임 방지 — src/theme/index.js와 같은 규칙(저장된 선택 → OS 설정)으로 먼저 적용
+      try {
+        var t = localStorage.getItem('utago_theme')
+        if (t !== 'dark' && t !== 'light') t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        document.documentElement.dataset.theme = t
+      } catch (e) {}
+    </script>
     <title>우타고 (Utago)</title>
   </head>
   <body>

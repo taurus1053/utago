@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import TopBar from '../components/TopBar'
 import { equipTitle, getMyTitles } from '../api/users'
+import { useTitleText } from '../i18n/titleText'
 import './MyPage.css'
 import './TitlesPage.css'
 
@@ -53,6 +54,7 @@ function metaFor(category) {
 export default function TitlesPage() {
   // 아래 칭호 목록 람다들이 인자 이름으로 t를 쓰고 있어서, 번역 함수는 tr로 받는다.
   const { t: tr } = useTranslation('mypage')
+  const tt = useTitleText()
   const navigate = useNavigate()
   const [titles, setTitles] = useState(EMPTY_TITLES)
   const [loading, setLoading] = useState(true)
@@ -126,7 +128,7 @@ export default function TitlesPage() {
               </div>
               <div className="titles-hero-body">
                 <div className="titles-hero-label">{tr('titles.current')}</div>
-                <div className="titles-hero-name">{titles.equippedTitleName || tr('titles.none')}</div>
+                <div className="titles-hero-name">{tt.name(titles.equippedTitleCode, titles.equippedTitleName) || tr('titles.none')}</div>
                 <div className="titles-hero-stat">{tr('titles.stat', { total: totalCount, achieved: totalAchieved })}</div>
               </div>
               <button type="button" className="titles-hero-edit-btn" onClick={() => setShowEquipModal(true)}>
@@ -144,7 +146,7 @@ export default function TitlesPage() {
                   <section key={group.category} className="titles-page-category">
                     <div className="titles-page-category-head">
                       <span className="titles-page-category-icon" style={{ background: meta.color }}>{meta.icon}</span>
-                      <span className="titles-page-category-label">{group.categoryLabel}</span>
+                      <span className="titles-page-category-label">{tt.category(group.category, group.categoryLabel)}</span>
                       <span className="titles-page-category-fraction">{achievedCount}/{group.titles.length}</span>
                     </div>
                     <div className="titles-card-grid">
@@ -156,10 +158,10 @@ export default function TitlesPage() {
                           return (
                             <div key={t.code} className="titles-card titles-card--locked">
                               <span className="titles-card-lock" aria-hidden="true">🔒</span>
-                              <span className="titles-card-name">{t.name}</span>
+                              <span className="titles-card-name">{tt.name(t.code, t.name)}</span>
                               <span className="titles-card-status">{tr('titles.locked')}</span>
                               <span className="titles-card-reveal">
-                                {tr('titles.remaining', { category: group.categoryLabel, remaining, unit: t.unit })}
+                                {tr('titles.remaining', { category: tt.category(group.category, group.categoryLabel), remaining, unit: tt.unit(t.unit) })}
                               </span>
                             </div>
                           )
@@ -176,12 +178,12 @@ export default function TitlesPage() {
                           >
                             {isEquipped && <span className="titles-card-badge">{tr('titles.badge')}</span>}
                             <span className="titles-card-icon">{meta.icon}</span>
-                            <span className="titles-card-name">{t.name}</span>
+                            <span className="titles-card-name">{tt.name(t.code, t.name)}</span>
                             <span className="titles-card-equip-hint">
                               {isEquipped ? tr('titles.applied') : (equipping === t.code ? tr('titles.applying') : tr('titles.tapToApply'))}
                             </span>
                             <span className="titles-card-reveal">
-                              {tr('titles.reached', { category: group.categoryLabel, threshold: t.threshold, unit: t.unit })}
+                              {tr('titles.reached', { category: tt.category(group.category, group.categoryLabel), threshold: t.threshold, unit: tt.unit(t.unit) })}
                             </span>
                           </button>
                         )
@@ -219,7 +221,7 @@ export default function TitlesPage() {
                     <div key={group.category} className="titles-equip-modal-group">
                       <div className="titles-equip-modal-group-label">
                         <span className="titles-page-category-icon" style={{ background: meta.color }}>{meta.icon}</span>
-                        {group.categoryLabel}
+                        {tt.category(group.category, group.categoryLabel)}
                       </div>
                       <div className="titles-equip-modal-rows">
                         {group.titles.map((t) => {
@@ -232,7 +234,7 @@ export default function TitlesPage() {
                               onClick={() => !isEquipped && handleEquipFromModal(t.code)}
                               disabled={isEquipped || equipping !== null}
                             >
-                              <span>{t.name}</span>
+                              <span>{tt.name(t.code, t.name)}</span>
                               {isEquipped ? (
                                 <span className="titles-equip-modal-current">{tr('titles.currentlyApplied')}</span>
                               ) : (

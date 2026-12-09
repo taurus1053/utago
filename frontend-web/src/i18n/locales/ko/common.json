@@ -56,6 +56,13 @@
     "title": "알림",
     "markAll": "모두 읽음",
     "empty": "아직 알림이 없어요.",
-    "justNow": "방금 전"
+    "justNow": "방금 전",
+    "msg": {
+      "FRIEND_REQUEST": "{{nickname}}님이 친구 요청을 보냈어요",
+      "FRIEND_ACCEPTED": "{{nickname}}님이 친구 요청을 수락했어요",
+      "POST_COMMENT": "{{nickname}}님이 댓글을 남겼어요: {{post}}",
+      "POST_LIKE": "{{nickname}}님이 좋아요를 눌렀어요: {{post}}",
+      "COMMENT_REPLY": "{{nickname}}님이 답글을 남겼어요: {{post}}"
+    }
   }
 }

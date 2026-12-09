@@ -13,6 +13,8 @@ public record NotificationResponse(
         String message,
         String targetUrl,
         boolean read,
-        LocalDateTime createdAt
+        LocalDateTime createdAt,
+        /** 글 관련 알림(댓글/좋아요/답글)의 글 제목 — 프론트가 표시 언어별 문구를 조립할 때 쓴다. 해당 없으면 null. */
+        String postTitle
 ) {
 }
