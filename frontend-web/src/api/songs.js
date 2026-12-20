@@ -15,12 +15,13 @@ export async function listSongs({ query, lang, page = 0, size = 20 } = {}) {
 }
 
 // POST /api/songs/translate-lines (로그인 필요)
-// payload: { sourceLang, lines: ["원문1", "원문2", ...] }
+// payload: { sourceLang, targetLang?, lines: ["원문1", "원문2", ...] }
+// targetLang: 번역을 받을 언어(보통 화면 언어). 생략하면 서버가 한국어로 만든다.
 // -> { available: boolean, translations: [...] }
 // available=false 면 서버에 번역 API가 설정 안 돼있거나 실패한 것 — 수동 입력으로 유도할 것.
 // 자동으로 저장되지 않는다 — 사용자가 검토/수정 후 createSong() 호출 시 같이 보내야 저장됨.
-export async function translateLines(sourceLang, lines) {
-  return apiPost('/api/songs/translate-lines', { sourceLang, lines })
+export async function translateLines(sourceLang, lines, targetLang) {
+  return apiPost('/api/songs/translate-lines', { sourceLang, targetLang, lines })
 }
 
 // GET /api/songs/my (로그인 필요)

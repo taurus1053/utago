@@ -103,8 +103,19 @@ public class SongController {
 
         List<String> lines = request.lines();
         Lang sourceLang = request.sourceLang();
+        Lang targetLang = request.targetLang() != null ? request.targetLang() : Lang.KO;
+        // 원문과 같은 언어로는 번역할 게 없다.
+        if (targetLang == sourceLang) {
+            return ResponseEntity.ok(TranslateLinesResponse.unavailable());
+        }
+        // 줄 단위 번역 캐시(LineTranslationCache)는 "한국어 번역" 전용이다(원문 언어+해시로만
+        // 키를 잡고 번역 언어 컬럼이 없음). 다른 언어로 받을 때 캐시를 읽거나 쓰면 한국어 번역이
+        // 섞여 나오므로, 한국어일 때만 캐시를 쓴다.
+        boolean useCache = targetLang == Lang.KO;
 
-        Map<String, String> cacheHits = lineTranslationCacheService.lookupBatch(lines, sourceLang);
+        Map<String, String> cacheHits = useCache
+                ? lineTranslationCacheService.lookupBatch(lines, sourceLang)
+                : Map.of();
 
         List<String> result = new ArrayList<>(lines.size());
         List<Integer> missIndexes = new ArrayList<>();
@@ -125,14 +136,16 @@ public class SongController {
             if (!translationService.isAvailable()) {
                 return ResponseEntity.ok(TranslateLinesResponse.unavailable());
             }
-            List<String> aiTranslations = translationService.translateLines(missLines, sourceLang);
+            List<String> aiTranslations = translationService.translateLines(missLines, sourceLang, targetLang);
             if (aiTranslations.size() != missLines.size()) {
                 return ResponseEntity.ok(TranslateLinesResponse.unavailable());
             }
             for (int j = 0; j < missIndexes.size(); j++) {
                 result.set(missIndexes.get(j), aiTranslations.get(j));
             }
-            lineTranslationCacheService.saveBatch(missLines, sourceLang, aiTranslations);
+            if (useCache) {
+                lineTranslationCacheService.saveBatch(missLines, sourceLang, aiTranslations);
+            }
         }
 
         return ResponseEntity.ok(TranslateLinesResponse.of(result));

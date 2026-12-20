@@ -35,7 +35,7 @@ function splitLinesRaw(text) {
 
 export default function AddSong() {
   const navigate = useNavigate()
-  const { t: tr } = useTranslation('song')
+  const { t: tr, i18n } = useTranslation('song')
   const loggedIn = isLoggedIn()
 
   const [title, setTitle] = useState('')
@@ -69,7 +69,9 @@ export default function AddSong() {
     setTranslating(true)
     setTranslateNotice(null)
     try {
-      const result = await translateLines(sourceLang, targets.map((t) => t.text))
+      // 번역은 지금 보고 있는 화면 언어로 받는다(ko/ja/en -> KO/JA/EN).
+      const targetLang = (i18n.resolvedLanguage || 'ko').toUpperCase()
+      const result = await translateLines(sourceLang, targets.map((t) => t.text), targetLang)
       if (!result.available || result.translations.length !== targets.length) {
         setTranslateNotice({
           type: 'error',
@@ -166,6 +168,8 @@ export default function AddSong() {
         setYoutubeVideoId(videoId)
         if (result.suggestedTitle) setTitle(result.suggestedTitle)
         if (result.suggestedArtist) setArtist(result.suggestedArtist)
+        // 제목 글자/AI가 가사 언어를 짐작했으면 원어 선택도 맞춰준다(모르면 그대로 둠)
+        if (result.suggestedLang && LANG_CODES.includes(result.suggestedLang)) setSourceLang(result.suggestedLang)
         if (!result.suggestedTitle && !result.suggestedArtist) {
           setLookupError(tr('add.ytInfoFail'))
         }

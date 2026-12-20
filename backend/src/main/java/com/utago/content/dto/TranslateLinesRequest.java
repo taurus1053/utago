@@ -17,5 +17,7 @@ import java.util.List;
  */
 public record TranslateLinesRequest(
         @NotNull Lang sourceLang,
+        /** 번역해서 받을 언어(보통 사용자가 보는 화면 언어). 생략하면 한국어(예전 동작). */
+        Lang targetLang,
         @NotEmpty @Size(max = 300) List<@NotEmpty String> lines
 ) {}

@@ -14,15 +14,19 @@ public record SongLookupResponse(
         String suggestedTitle,
         String suggestedArtist,
         String youtubeTitle,
-        String youtubeChannel
+        String youtubeChannel,
+        /** 제목 글자/AI로 추측한 가사 언어(KO/JA/EN). 모르면 null — 프론트는 이때 원어 선택을 그대로 둔다. */
+        String suggestedLang
 ) {
     public static SongLookupResponse existing(Long songId) {
-        return new SongLookupResponse(true, songId, null, null, null, null);
+        return new SongLookupResponse(true, songId, null, null, null, null, null);
     }
 
     public static SongLookupResponse suggestion(
-            String suggestedTitle, String suggestedArtist, String youtubeTitle, String youtubeChannel
+            String suggestedTitle, String suggestedArtist, String youtubeTitle, String youtubeChannel,
+            String suggestedLang
     ) {
-        return new SongLookupResponse(false, null, suggestedTitle, suggestedArtist, youtubeTitle, youtubeChannel);
+        return new SongLookupResponse(false, null, suggestedTitle, suggestedArtist, youtubeTitle, youtubeChannel,
+                suggestedLang);
     }
 }

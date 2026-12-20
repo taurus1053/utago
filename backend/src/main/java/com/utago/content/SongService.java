@@ -17,6 +17,7 @@ import com.utago.dictionary.WordMeaningEnrichmentService;
 import com.utago.dictionary.WordMeaningRepository;
 import com.utago.dictionary.WordRepository;
 import com.utago.nlp.JapaneseTokenizerService;
+import com.utago.nlp.KoreanTokenizerService;
 import com.utago.user.LearningStatsService;
 import com.utago.user.Role;
 import com.utago.user.User;
@@ -54,7 +55,9 @@ public class SongService {
     private final GrammarPointService grammarPointService;
     private final UserRepository userRepository;
     private final YoutubeOEmbedClient youtubeOEmbedClient;
+    private final YoutubeMetaInterpreter youtubeMetaInterpreter;
     private final JapaneseTokenizerService japaneseTokenizerService;
+    private final KoreanTokenizerService koreanTokenizerService;
     private final WordRepository wordRepository;
     private final WordMeaningRepository wordMeaningRepository;
     private final SongLineWordRepository songLineWordRepository;
@@ -250,6 +253,8 @@ public class SongService {
         if (song.getSourceLang() == Lang.JA) {
             analyzeJapaneseLines(lines);
             songLineReadingService.generateKoReadings(lines);
+        } else if (song.getSourceLang() == Lang.KO) {
+            analyzeKoreanLines(lines);
         }
 
         // 문법 포인트 — claude/소셜_마이페이지_기획.md 11-2번에 "다음에 정교화" 메모로만
@@ -344,6 +349,8 @@ public class SongService {
             if (song.getSourceLang() == Lang.JA) {
                 analyzeJapaneseLines(textChangedLines);
                 songLineReadingService.generateKoReadings(textChangedLines);
+            } else if (song.getSourceLang() == Lang.KO) {
+                analyzeKoreanLines(textChangedLines);
             }
 
             // 가사 원문이 바뀌었으니 문법 포인트도 더 이상 맞지 않을 수 있다 — 전체 가사
@@ -416,6 +423,44 @@ public class SongService {
     }
 
     /**
+     * 한국어 소절들을 형태소 분석해서 마스터 사전(Word, lang=KO)과 소절-단어 연결(SongLineWord)을
+     * 저장한다 — analyzeJapaneseLines의 한국어 버전. 단어(lemma)는 곡을 넘어 재사용된다.
+     *
+     * 뜻/예문 보강은 아직 하지 않는다: WordMeaningEnrichmentService / WordExampleService는
+     * JMdict + 한국어 설명 프롬프트 기반이라 한국어 단어에는 맞지 않는다. 한국어→일본어
+     * 뜻 생성을 따로 만들기 전까지 팝업에는 "뜻 준비 중"으로 표시된다.
+     */
+    private void analyzeKoreanLines(List<SongLine> lines) {
+        Map<String, Word> wordCache = new HashMap<>();
+        List<SongLineWord> toSave = new ArrayList<>();
+
+        for (SongLine line : lines) {
+            for (KoreanTokenizerService.TokenSpan token : koreanTokenizerService.tokenize(line.getOriginalText())) {
+                if (!token.vocabWorthy()) {
+                    continue;
+                }
+                Word word = wordCache.computeIfAbsent(token.baseForm(), lemma ->
+                        wordRepository.findByLemmaAndLang(lemma, Lang.KO)
+                                .orElseGet(() -> wordRepository.save(Word.builder()
+                                        .lemma(lemma)
+                                        .lang(Lang.KO)
+                                        .reading(token.lemmaReading())
+                                        .pos(token.partOfSpeech())
+                                        .dictSource("nori-mecab-ko-dic")
+                                        .build()))
+                );
+                toSave.add(SongLineWord.builder()
+                        .songLine(line)
+                        .word(word)
+                        .charOffsetStart(token.charOffsetStart())
+                        .charOffsetEnd(token.charOffsetEnd())
+                        .build());
+            }
+        }
+        songLineWordRepository.saveAll(toSave);
+    }
+
+    /**
      * 곡 추가 화면에서 유튜브 링크를 붙여넣었을 때 호출.
      * 가사를 만들어주지 않는다 — 이미 등록된 곡(공개 카탈로그, 또는 나만의 PRIVATE 곡)이면 그
      * 곡으로 안내하고, 없으면 유튜브 공개 메타데이터(영상 제목/채널명)만으로 제목/아티스트를
@@ -437,12 +482,15 @@ public class SongService {
 
         Optional<YoutubeOEmbedClient.VideoMeta> meta = youtubeOEmbedClient.fetch(videoId);
         if (meta.isEmpty()) {
-            return SongLookupResponse.suggestion(null, null, null, null);
+            return SongLookupResponse.suggestion(null, null, null, null, null);
         }
 
-        String[] guess = guessTitleArtist(meta.get().title(), meta.get().authorName());
-        String guessedTitle = guess[0];
-        String guessedArtist = guess[1];
+        // 규칙 + (키가 있으면) AI로 곡명/아티스트/가사 언어를 정리한다(YoutubeMetaInterpreter 참고)
+        YoutubeMetaInterpreter.Interpretation guess =
+                youtubeMetaInterpreter.interpret(meta.get().title(), meta.get().authorName());
+        String guessedTitle = guess.title();
+        String guessedArtist = guess.artist();
+        String guessedLang = guess.lang() != null ? guess.lang().name() : null;
 
         if (guessedArtist != null && !guessedArtist.isBlank()) {
             Optional<Song> byTitleArtist = songRepository
@@ -453,44 +501,8 @@ public class SongService {
             }
         }
 
-        return SongLookupResponse.suggestion(guessedTitle, guessedArtist, meta.get().title(), meta.get().authorName());
-    }
-
-    /**
-     * 유튜브 영상 제목/채널명에서 곡 제목·아티스트를 추측하는 아주 단순한 휴리스틱.
-     * "아티스트 - 제목", "제목 / 아티스트" 같은 흔한 패턴만 처리하고, 못 알아내면
-     * 영상 제목 전체를 곡 제목으로, 채널명을 아티스트로 그냥 쓴다 — 어차피 사용자가
-     * 등록 화면에서 눈으로 보고 고칠 수 있으니 완벽할 필요는 없다.
-     */
-    private String[] guessTitleArtist(String youtubeTitle, String channelName) {
-        String title = youtubeTitle;
-        String artist = channelName;
-
-        int slashIdx = title.indexOf(" / ");
-        if (slashIdx > 0) {
-            String left = title.substring(0, slashIdx).trim();
-            String right = title.substring(slashIdx + 3).split("[:：]")[0].trim();
-            if (!left.isBlank() && !right.isBlank()) {
-                return new String[] { left, right };
-            }
-        }
-
-        int dashIdx = title.indexOf(" - ");
-        if (dashIdx > 0) {
-            String left = title.substring(0, dashIdx).trim();
-            String right = title.substring(dashIdx + 3).trim();
-            if (!left.isBlank() && !right.isBlank()) {
-                // 유튜브 관례상 "아티스트 - 제목" 순서가 흔함
-                return new String[] { right, left };
-            }
-        }
-
-        if (artist != null) {
-            artist = artist.replaceAll("(?i)\\s*-\\s*Topic$", "")
-                    .replaceAll("(?i)\\s*Official.*$", "")
-                    .trim();
-        }
-        return new String[] { title, artist };
+        return SongLookupResponse.suggestion(guessedTitle, guessedArtist, meta.get().title(), meta.get().authorName(),
+                guessedLang);
     }
 
     private Lang resolveReadingLang(Long userId, Lang sourceLang) {

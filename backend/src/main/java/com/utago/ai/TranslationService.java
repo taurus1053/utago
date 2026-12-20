@@ -207,13 +207,18 @@ public class TranslationService {
      * 통일 — 기존 동작과 동일).
      */
     public List<String> translateLines(List<String> lines, Lang sourceLang) {
+        return translateLines(lines, sourceLang, Lang.KO);
+    }
+
+    /** targetLang: 번역 결과를 받을 언어. 원문 언어와 같으면 번역할 이유가 없으니 호출부에서 걸러야 한다. */
+    public List<String> translateLines(List<String> lines, Lang sourceLang, Lang targetLang) {
         if (!anthropicClient.isConfigured() || lines == null || lines.isEmpty()) {
             return List.of();
         }
         List<String> result = new ArrayList<>(lines.size());
         for (int start = 0; start < lines.size(); start += MAX_LINES_PER_REQUEST) {
             List<String> batch = lines.subList(start, Math.min(start + MAX_LINES_PER_REQUEST, lines.size()));
-            String prompt = buildPrompt(batch, sourceLang);
+            String prompt = buildPrompt(batch, sourceLang, targetLang);
             boolean ok = anthropicClient.complete(prompt, 2000)
                     .flatMap(this::parseJsonArray)
                     .filter(batchResult -> batchResult.size() == batch.size())
@@ -226,15 +231,20 @@ public class TranslationService {
         return result;
     }
 
-    private String buildPrompt(List<String> lines, Lang sourceLang) {
+    private String buildPrompt(List<String> lines, Lang sourceLang, Lang targetLang) {
         String langName = switch (sourceLang) {
+            case JA -> "일본어";
+            case EN -> "영어";
+            case KO -> "한국어";
+        };
+        String targetName = switch (targetLang) {
             case JA -> "일본어";
             case EN -> "영어";
             case KO -> "한국어";
         };
         StringBuilder sb = new StringBuilder();
         sb.append("다음은 노래 가사의 ").append(langName).append(" 원문을 한 줄씩 나열한 것이다. ");
-        sb.append("각 줄을 한국어로 자연스럽게 의역하라(직역 아님, 노래 가사 어투). ");
+        sb.append("각 줄을 ").append(targetName).append("로 자연스럽게 의역하라(직역 아님, 노래 가사 어투). ");
         sb.append("반드시 JSON 문자열 배열로만 응답하고, 배열 길이는 입력 줄 수와 정확히 같아야 한다. ");
         sb.append("다른 설명, 마크다운, 코드블록 표시 없이 순수 JSON 배열만 출력하라.\n\n");
         for (int i = 0; i < lines.size(); i++) {
